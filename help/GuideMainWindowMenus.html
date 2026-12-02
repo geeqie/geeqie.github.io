@@ -48,6 +48,11 @@ document.addEventListener('DOMContentLoaded', function() {
 <dd class="terms">
           <p class="para">Opens a file using the system default dialog. A limited range of file types may be displayed in the preview pane.</p>
         </dd>
+<dt class="terms"><span class="gui guimenu">Save Clipboard Image…</span></dt>
+<dd class="terms">
+          <p class="para">Saves image pixels from the standard clipboard to a local PNG file, preserving transparency. The save dialog starts in the current folder and suggests a filename such as <span class="file filename">clipboard-20261114-164500.png</span>. The filename must end in <span class="code literal">.png</span>. Geeqie asks for confirmation before replacing an existing file, then displays and selects the saved image.</p>
+          <p class="para">If the clipboard does not contain an image, Geeqie displays a message. See <a class="link" href="GuideImageManagementCopyMove.html#CopyAndClipboardCommands" title="Copy and clipboard commands">Copy and clipboard commands</a> for the differences between image pixels and file paths on the clipboard.</p>
+        </dd>
 <dt class="terms">
           <span class="guiseq menuchoice"><span class="gui guimenu">New collection</span> <span class="shortcut">(
               <span class="keyseq keycombo"><span class="key keycap"><kbd>C</kbd></span></span>
@@ -78,7 +83,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <dd class="terms"><p class="para">Saves the displayed collection to a selected file.</p></dd>
 <dt class="terms">
           <span class="guiseq menuchoice"><span class="gui guimenu">Search…</span> <span class="shortcut">(
-              <span class="keyseq keycombo"><span class="key keycap"><kbd>F3</kbd></span></span>
+              <span class="keyseq keycombo"><span class="key keycap"><kbd>Ctrl</kbd></span>+<span class="key keycap"><kbd>F</kbd></span></span>
             )</span></span>
         </dt>
 <dd class="terms">
@@ -94,7 +99,7 @@ document.addEventListener('DOMContentLoaded', function() {
         </dd>
 <dt class="terms">
           <span class="guiseq menuchoice"><span class="gui guimenu">Print..</span> <span class="shortcut">(
-              <span class="keyseq keycombo"><span class="key keycap"><kbd>Shift</kbd></span>+<span class="key keycap"><kbd>P</kbd></span></span>
+              <span class="keyseq keycombo"><span class="key keycap"><kbd>Ctrl</kbd></span>+<span class="key keycap"><kbd>P</kbd></span></span>
             )</span></span>
         </dt>
 <dd class="terms">
@@ -102,7 +107,7 @@ document.addEventListener('DOMContentLoaded', function() {
         </dd>
 <dt class="terms">
           <span class="guiseq menuchoice"><span class="gui guimenu">New folder…</span> <span class="shortcut">(
-              <span class="keyseq keycombo"><span class="key keycap"><kbd>Ctrl</kbd></span>+<span class="key keycap"><kbd>F</kbd></span></span>
+              <span class="keyseq keycombo"><span class="key keycap"><kbd>Ctrl</kbd></span>+<span class="key keycap"><kbd>Shift</kbd></span>+<span class="key keycap"><kbd>N</kbd></span></span>
             )</span></span>
         </dt>
 <dd class="terms">
@@ -237,17 +242,13 @@ document.addEventListener('DOMContentLoaded', function() {
           <p class="para">Back Goes to the previous folder</p>
         </dd>
 <dt class="terms">
-          <span class="guiseq menuchoice"><span class="gui guimenu">Next folder</span> <span class="shortcut">(
-              <span class="keyseq keycombo"><span class="key keycap"><kbd>Ctrl</kbd></span>+<span class="key keycap"><kbd>Shift</kbd></span>+<span class="key keycap"><kbd>Right</kbd></span></span>
-            )</span></span>
+          <span class="guiseq menuchoice"><span class="gui guimenu">Next folder</span></span>
         </dt>
 <dd class="terms">
           <p class="para">Goes to the first image in the next sibling folder.</p>
         </dd>
 <dt class="terms">
-          <span class="guiseq menuchoice"><span class="gui guimenu">Previous folder</span> <span class="shortcut">(
-              <span class="keyseq keycombo"><span class="key keycap"><kbd>Ctrl</kbd></span>+<span class="key keycap"><kbd>Shift</kbd></span>+<span class="key keycap"><kbd>Left</kbd></span></span>
-            )</span></span>
+          <span class="guiseq menuchoice"><span class="gui guimenu">Previous folder</span></span>
         </dt>
 <dd class="terms">
           <p class="para">Goes to the last image in the previous sibling folder.</p>
@@ -327,9 +328,7 @@ document.addEventListener('DOMContentLoaded', function() {
           <p class="para">Inverts current selection</p>
         </dd>
 <dt class="terms">
-          <span class="guiseq menuchoice"><span class="gui guimenu">Rectangular selection</span> <span class="shortcut">(
-              <span class="keyseq keycombo"><span class="key keycap"><kbd>Alt</kbd></span>+<span class="key keycap"><kbd>R</kbd></span></span>
-            )</span></span>
+          <span class="guiseq menuchoice"><span class="gui guimenu">Rectangular selection</span></span>
         </dt>
 <dd class="terms">
           <p class="para">Toggles rectangular selection mode for icons</p>
@@ -407,7 +406,7 @@ document.addEventListener('DOMContentLoaded', function() {
         </dd>
 <dt class="terms">
           <span class="guiseq menuchoice"><span class="gui guimenu">Mark n</span> ▸ <span class="gui guimenuitem">Select mark n</span> <span class="shortcut">(
-              <span class="keyseq keycombo"><span class="key keycap"><kbd>Ctrl</kbd></span>+<span class="key keycap"><kbd>n</kbd></span></span>
+              <span class="keyseq keycombo"><span class="key keycap"><kbd>Ctrl</kbd></span>+<span class="key keycap"><kbd>Shift</kbd></span>+<span class="key keycap"><kbd>n</kbd></span></span>
             )</span></span>
         </dt>
 <dd class="terms">
@@ -589,17 +588,13 @@ document.addEventListener('DOMContentLoaded', function() {
           <p class="para">Set a Rating value for each image.</p>
         </dd>
 <dt class="terms">
-          <span class="guiseq menuchoice"><span class="gui guimenu">Rating</span> ▸ <span class="gui guimenuitem">n</span> <span class="shortcut">(
-              <span class="keyseq keycombo"><span class="key keycap"><kbd>Alt+Keypad+n</kbd></span></span>
-            )</span></span>
+          <span class="guiseq menuchoice"><span class="gui guimenu">Rating</span> ▸ <span class="gui guimenuitem">n</span></span>
         </dt>
 <dd class="terms">
           <p class="para">"n" is in the range 0 to 5. Sets the Rating value for the image.</p>
         </dd>
 <dt class="terms">
-          <span class="guiseq menuchoice"><span class="gui guimenu">Rating</span> ▸ <span class="gui guimenuitem">-1</span> <span class="shortcut">(
-              <span class="keyseq keycombo"><span class="key keycap"><kbd>Alt+Keypad+Minus</kbd></span></span>
-            )</span></span>
+          <span class="guiseq menuchoice"><span class="gui guimenu">Rating</span> ▸ <span class="gui guimenuitem">-1</span></span>
         </dt>
 <dd class="terms">
           <p class="para">Sets the Rating value to -1 for the image.</p>
@@ -614,7 +609,7 @@ document.addEventListener('DOMContentLoaded', function() {
         </dd>
 <dt class="terms">
           <span class="guiseq menuchoice"><span class="gui guimenu">Keyword Autocomplete</span> <span class="shortcut">(
-              <span class="keyseq keycombo"><span class="key keycap"><kbd>Alt</kbd></span>+<span class="key keycap"><kbd>K</kbd></span></span>
+              <span class="keyseq keycombo"><span class="key keycap"><kbd>Ctrl</kbd></span>+<span class="key keycap"><kbd>Shift</kbd></span>+<span class="key keycap"><kbd>K</kbd></span></span>
             )</span></span>
         </dt>
 <dd class="terms">
@@ -706,7 +701,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <div class="terms variablelist"><div class="inner"><div class="region"><div class="contents"><dl class="terms variablelist">
 <dt class="terms">
           <span class="guiseq menuchoice"><span class="gui guimenu">View in new window</span> <span class="shortcut">(
-              <span class="keyseq keycombo"><span class="key keycap"><kbd>Ctrl</kbd></span>+<span class="key keycap"><kbd>V</kbd></span></span>
+              <span class="keyseq keycombo"><span class="key keycap"><kbd>V</kbd></span></span>
             )</span></span>
         </dt>
 <dd class="terms">
@@ -746,7 +741,7 @@ document.addEventListener('DOMContentLoaded', function() {
         </dd>
 <dt class="terms">
           <span class="guiseq menuchoice"><span class="gui guimenu">Files and Folders</span> ▸ <span class="gui guimenuitem">Image List</span> <span class="shortcut">(
-              <span class="keyseq keycombo"><span class="key keycap"><kbd>Ctrl</kbd></span>+<span class="key keycap"><kbd>L</kbd></span></span>
+              <span class="keyseq keycombo"><span class="key keycap"><kbd>Ctrl</kbd></span>+<span class="key keycap"><kbd>Shift</kbd></span>+<span class="key keycap"><kbd>L</kbd></span></span>
             )</span></span>
         </dt>
 <dd class="terms">
@@ -781,9 +776,7 @@ document.addEventListener('DOMContentLoaded', function() {
           </p>
         </dd>
 <dt class="terms">
-          <span class="guiseq menuchoice"><span class="gui guimenu">Files and Folders</span> ▸ <span class="gui guimenuitem">Hide file list</span> <span class="shortcut">(
-              <span class="keyseq keycombo"><span class="key keycap"><kbd>Ctrl</kbd></span>+<span class="key keycap"><kbd>H</kbd></span></span>
-            )</span></span>
+          <span class="guiseq menuchoice"><span class="gui guimenu">Files and Folders</span> ▸ <span class="gui guimenuitem">Hide file list</span></span>
         </dt>
 <dd class="terms">
           <p class="para">
@@ -811,13 +804,17 @@ document.addEventListener('DOMContentLoaded', function() {
           </p>
         </dd>
 <dt class="terms">
-          <span class="guiseq menuchoice"><span class="gui guimenu">Zoom</span> ▸ <span class="gui guimenuitem">Zoom in</span></span>
+          <span class="guiseq menuchoice"><span class="gui guimenu">Zoom</span> ▸ <span class="gui guimenuitem">Zoom in</span> <span class="shortcut">(
+              <span class="keyseq keycombo"><span class="key keycap"><kbd>Ctrl</kbd></span>+<span class="key keycap"><kbd>+</kbd></span></span>
+            )</span></span>
         </dt>
 <dd class="terms">
           <p class="para">Increases the zoom by one increment, resulting in a larger image.</p>
         </dd>
 <dt class="terms">
-          <span class="guiseq menuchoice"><span class="gui guimenu">Zoom</span> ▸ <span class="gui guimenuitem">Zoom out</span></span>
+          <span class="guiseq menuchoice"><span class="gui guimenu">Zoom</span> ▸ <span class="gui guimenuitem">Zoom out</span> <span class="shortcut">(
+              <span class="keyseq keycombo"><span class="key keycap"><kbd>Ctrl</kbd></span>+<span class="key keycap"><kbd>-</kbd></span></span>
+            )</span></span>
         </dt>
 <dd class="terms">
           <p class="para">Decreases the zoom by one increment, resulting in a smaller image.</p>
@@ -1047,6 +1044,19 @@ document.addEventListener('DOMContentLoaded', function() {
 </div></section><section id="Helpmenu" class="section"><div class="inner">
 <div class="hgroup pagewide"><h2 class="title">Help menu</h2></div>
 <div class="region"><div class="contents pagewide">
+<p class="para">
+      <span class="gui guimenuitem">Save diagnostic report…</span> previews technical information
+      and current settings, including list or icon view, sorting, thumbnails, and
+      image-loading preferences. Save a copy to attach to a bug report. Filenames,
+      folder paths, history, bookmarks, image metadata, external commands, and
+      environment variable contents are excluded. Nothing is uploaded automatically.
+      Reports also include the last 50 action requests with elapsed timestamps.
+      Only action names are recorded, without filenames, parameters, or search text.
+      Requests are recorded before execution and do not indicate successful completion.
+      The same settings snapshot is included in automatic crash reports, which are
+      offered on the next launch. Review optional developer backtraces before sharing
+      them, as they can contain executable and library paths.
+    </p>
 <div class="terms variablelist"><div class="inner"><div class="region"><div class="contents"><dl class="terms variablelist">
 <dt class="terms">
           <span class="guiseq menuchoice"><span class="gui guimenu">Contents</span> <span class="shortcut">(
@@ -1111,6 +1121,9 @@ document.addEventListener('DOMContentLoaded', function() {
         </dt>
 <dd class="terms">
           <p class="para">Opens the log window, mostly used for debugging purposes.</p>
+          <p class="para">In builds with debug logging, use <span class="gui guilabel">Verbosity</span> and <span class="gui guilabel">Subsystems</span> to choose the amount and type of output. The subsystem menu has individual checkboxes and <span class="gui guilabel">All</span> and <span class="gui guilabel">None</span> buttons. The active filters are displayed below the controls.</p>
+          <p class="para">Select <span class="gui guilabel">Start capture</span>, reproduce the problem, then select <span class="gui guilabel">Stop capture</span>. A unique <span class="file filename">geeqie-debug-XXXXXX.txt</span> file is created in the temporary directory, normally <span class="file filename">/tmp</span>. Its header includes a diagnostic settings report and the logging settings. If verbosity is disabled, starting capture selects level 2; use level 3 for individual image loads and level 4 for rendering details.</p>
+          <p class="para">The capture path remains visible after stopping. <span class="gui guilabel">Copy path</span> copies it to the regular clipboard. Capture continues while the log window is hidden and stops when Geeqie exits normally. An existing command-line log file is unaffected. Each capture is limited to 100 MiB, including its header and stop notice. Capture stops automatically before a record would exceed that limit, with an explanation in the window and file. Choose fewer subsystems or lower verbosity if this happens before reproducing the problem. Logging-setting changes are recorded immediately. File capture retains messages omitted from the bounded window display; review logs for private paths and metadata before sharing.</p>
         </dd>
 </dl></div></div></div></div>
 <p class="para"></p>

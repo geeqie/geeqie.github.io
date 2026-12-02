@@ -32,6 +32,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <li class="links"><a class="xref" href="GuideImagePresentationSlideshow.html#Recursiveslideshow" title="Recursive slide show">Recursive slide show</a></li>
 <li class="links"><a class="xref" href="GuideImagePresentationSlideshow.html#Collectionslideshowrepeat" title="Repeating a collection">Repeating a collection</a></li>
 <li class="links"><a class="xref" href="GuideImagePresentationSlideshow.html#Slideshowsequencenavigation" title="Slide show sequence navigation">Slide show sequence navigation</a></li>
+<li class="links"><a class="xref" href="GuideImagePresentationSlideshow.html#Slideshowplaybackspeed" title="Changing playback speed">Changing playback speed</a></li>
 <li class="links"><a class="xref" href="GuideImagePresentationSlideshow.html#Configuringaslideshow" title="Configuring a slide show">Configuring a slide show</a></li>
 </ul></div>
 </div>
@@ -165,7 +166,15 @@ document.addEventListener('DOMContentLoaded', function() {
 <div class="hgroup pagewide"><h2 class="title">Slide show sequence navigation</h2></div>
 <div class="region"><div class="contents pagewide">
 <p class="para">When a slide show is active, functions that normally change the image forward and backward can be used to step through those contained in the slide show.</p>
+<p class="para">In the main window, choose <span class="guiseq menuchoice"><span class="gui guimenu">View</span> ▸ <span class="gui guisubmenu">Slideshow</span> ▸ <span class="gui guimenuitem">Reverse slideshow direction</span></span> to toggle automatic playback between backward and forward. This does not change the current image or pause state. Assign a shortcut to this action in <span class="guiseq menuchoice"><span class="gui guimenu">Edit</span> ▸ <span class="gui guimenuitem">Preferences</span> ▸ <span class="gui guilabel">Keyboard</span></span>; it has no default shortcut.</p>
+<p class="para">Manual next and previous commands still step forward and backward respectively, without changing automatic playback direction. With random playback, reverse follows the current shuffled sequence. With repeat enabled, backward playback wraps from the first image to the last; recursive folders and saved collections are rescanned at the cycle boundary. Without repeat, backward playback stops at the first image. Each new slide show starts in the forward direction.</p>
 <p class="para"></p>
+</div></div>
+</div></section><section id="Slideshowplaybackspeed" class="section"><div class="inner">
+<div class="hgroup pagewide"><h2 class="title">Changing playback speed</h2></div>
+<div class="region"><div class="contents pagewide">
+<p class="para">In the main window, press <span class="keyseq keycombo"><span class="key keycap"><kbd>Ctrl</kbd></span>+<span class="key keycap"><kbd>Shift</kbd></span>+<span class="key keycap"><kbd>Page Down</kbd></span></span> to decrease the interval by 0.5 seconds (faster), or <span class="keyseq keycombo"><span class="key keycap"><kbd>Ctrl</kbd></span>+<span class="key keycap"><kbd>Shift</kbd></span>+<span class="key keycap"><kbd>Page Up</kbd></span></span> to increase it by 0.5 seconds (slower). These commands are also available in <span class="guiseq menuchoice"><span class="gui guimenu">View</span> ▸ <span class="gui guisubmenu">Slideshow</span></span>. Shortcuts can be changed in Preferences; existing user assignments override these defaults.</p>
+<p class="para">Ordinary zoom shortcuts remain unchanged. Connected zoom in and out have no default shortcuts; assign them in Preferences if needed.</p>
 </div></div>
 </div></section><section id="Configuringaslideshow" class="section"><div class="inner">
 <div class="hgroup pagewide"><h2 class="title">Configuring a slide show</h2></div>

@@ -244,14 +244,14 @@ document.addEventListener('DOMContentLoaded', function() {
           <span class="gui guilabel">Drag'n drop default action</span>
         </dt>
 <dd class="terms">
-          <p class="para">When using drag and drop to copy or move files, the default action is to use a pop-up menu to permit you to select which action is to be taken. This option allows you to set the default action to either Copy or Move.
+          <p class="para">When using drag and drop to copy or move files, the default action is Ask, which lets you choose which action is to be taken. This option allows you to set the default action to either Copy or Move.
           </p>
           <div class="note" title="Note">
 <svg width="24" height="24" version="1.1">
  <path class="yelp-svg-fill" d="m4 3h16c0.554 0 1 0.446 1 1v11h-6v6h-11c-0.554 0-1-0.446-1-1v-16c0-0.554 0.446-1 1-1z"></path>
  <path class="yelp-svg-fill" d="m17 16h4l-5 5v-4c0-0.554 0.446-1 1-1z"></path>
 </svg><div class="inner"><div class="region"><div class="contents">
-            <p class="para">When using the pop-up menu, the menu will also include an option for a symbolic link and any other plugins that are defined as being a <span class="em emphasis"><a class="link" href="GuidePluginsConfig.html#Geeqieextensions" title="Geeqie desktop file keys">filter</a></span>. If you set the default action to Copy or Move these additional options will not be available to you.</p>
+            <p class="para">For drops onto the folder pane, the popup menu also offers plugins defined as a <span class="em emphasis"><a class="link" href="GuidePluginsConfig.html#Geeqieextensions" title="Geeqie desktop file keys">filter</a></span>. If you set the default action to Copy or Move these additional options will not be available to you.</p>
           </div></div></div>
 </div>
         </dd>
@@ -349,7 +349,7 @@ document.addEventListener('DOMContentLoaded', function() {
           <span class="gui guilabel">Debug level</span>
         </dt>
 <dd class="terms">
-          <p class="para">Displayed when compiled with the option --enable-debug-log. This defines the verbosity of debug info sent to console and log window (0 disables the debug output).</p>
+          <p class="para">Available in builds with debug logging, including the Meson <span class="code literal">debug</span> and <span class="code literal">debugoptimized</span> build types. This defines the verbosity of debug information sent to the console and log window (0 disables debug output). The log window also provides a verbosity control, subsystem filters, and temporary file capture.</p>
         </dd>
 <dt class="terms">
           <span class="gui guilabel">Log Window max. lines</span>
@@ -358,7 +358,7 @@ document.addEventListener('DOMContentLoaded', function() {
           <p class="para">The maximum number of data lines to be displayed. The window will show the most recent data.</p>
         </dd>
 <dt class="terms"><span class="gui guilabel">Log Window command</span></dt>
-<dd class="terms"><p class="para">The command to run on selected log text, or the current line if nothing is selected. The text is passed as one argument. Activate it with <span class="key keycap"><kbd>F1</kbd></span> by default while the log text has focus, or change the <span class="gui guilabel">Run command on selected log text</span> binding in <a class="link" href="GuideOptionsKeyboard.html" title="Keyboard Options">Keyboard Options</a>.</p></dd>
+<dd class="terms"><p class="para">The command to run on selected log text, or the current line if nothing is selected. The text is passed as one argument. Activate it with <span class="key keycap"><kbd>Ctrl+Return</kbd></span> by default while the log text has focus, or change the <span class="gui guilabel">Run command on selected log text</span> binding in <a class="link" href="GuideOptionsKeyboard.html" title="Keyboard Options">Keyboard Options</a>.</p></dd>
 </dl></div></div></div></div></div></div>
 </div></section>
 </div>

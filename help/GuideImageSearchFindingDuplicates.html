@@ -27,6 +27,11 @@ document.addEventListener('DOMContentLoaded', function() {
     <span class="guiseq menuchoice"><span class="gui guimenu">File</span> ▸ <span class="gui guimenuitem">Find duplicates</span></span>
     .
   </p>
+<p class="para">Select the similarity algorithm from the command line with
+    <span class="code">geeqie --action=similarity-algorithm::phash</span> or
+    <span class="code">geeqie --action=similarity-algorithm::standard</span>.
+    This sets the saved default even when no Find Duplicates window is open.
+    Open Find Duplicates windows update their algorithm selector and restart comparisons.</p>
 <div class="links sectionlinks" role="navigation"><ul>
 <li class="links"><a class="xref" href="GuideImageSearchFindingDuplicates.html#Addingfilestobecompared" title="Adding files to be compared">Adding files to be compared</a></li>
 <li class="links"><a class="xref" href="GuideImageSearchFindingDuplicates.html#Comparisonmethods" title="Comparison methods">Comparison methods</a></li>
@@ -46,16 +51,16 @@ document.addEventListener('DOMContentLoaded', function() {
 <div class="hgroup pagewide"><h2 class="title">Adding files to be compared</h2></div>
 <div class="region"><div class="contents pagewide">
 <p class="para">Right-click either comparison pane and choose <span class="gui guimenuitem">Append list</span> to add the file list currently displayed in the main window, including a filtered folder list or collection. Choose <span class="gui guimenuitem">Add folder…</span> to select a folder directly; enable <span class="gui guilabel">Include subfolders</span> to add its contents recursively. Files are added to the pane whose menu you opened. These commands are unavailable while another file list is being added.</p>
-<p class="para">Add files to be compared using drag and drop. Drop files or folders onto the Find Duplicates window to add them to the list of files to compare. When one or more folders are dropped onto the window a menu will appear allowing you to choose the desired action:</p>
+<p class="para">Add files to be compared using drag and drop. Drop files or folders onto the Find Duplicates window to add them to the list of files to compare. When one or more folders are dropped onto the window a dialog will appear allowing you to choose the desired action:</p>
 <div class="terms variablelist"><div class="inner"><div class="region"><div class="contents"><dl class="terms variablelist">
 <dt class="terms">
           <span class="gui guilabel">Add contents</span>
         </dt>
-<dd class="terms">The contents of dropped folders will added to the window.</dd>
+<dd class="terms">The contents of dropped folders will be added to the window.</dd>
 <dt class="terms">
-          <span class="gui guilabel">Add contents recursive</span>
+          <span class="gui guilabel">Include subfolders</span>
         </dt>
-<dd class="terms">The contents of dropped folders and all sub folders will be added to the window.</dd>
+<dd class="terms">Enable this checkbox before choosing Add contents to include all subfolders.</dd>
 <dt class="terms">
           <span class="gui guilabel">Skip folders</span>
         </dt>
@@ -65,6 +70,7 @@ document.addEventListener('DOMContentLoaded', function() {
           When files are added to the window, the comparison is restarted to include the new files.
         </dd>
 </dl></div></div></div></div>
+<p class="para">Cancel leaves the comparison unchanged.</p>
 <p class="para">
       <div class="note" title="Note">
 <svg width="24" height="24" version="1.1">

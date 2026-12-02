@@ -45,7 +45,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <section id="CopyAndClipboardCommands" class="section"><div class="inner">
 <div class="hgroup pagewide"><h2 class="title">Copy and clipboard commands</h2></div>
 <div class="region"><div class="contents pagewide">
-<p class="para">Geeqie menus contain several commands whose names include “Copy”. They copy different kinds of data and should not be confused with one another:</p>
+<p class="para">Geeqie's copy and clipboard commands work with file paths, files, or image pixels:</p>
 <div class="terms variablelist"><div class="inner"><div class="region"><div class="contents"><dl class="terms variablelist">
 <dt class="terms"><span class="gui guimenuitem">Copy File To…</span></dt>
 <dd class="terms">
@@ -68,8 +68,13 @@ document.addEventListener('DOMContentLoaded', function() {
 <dd class="terms">
           <p class="para">Places the decoded image pixels on the clipboard for pasting into an image editor or another application that accepts image data. It does not copy the original encoded file, file metadata, or sidecar files. In the file-pane context menu it applies to the file that was right-clicked.</p>
         </dd>
+<dt class="terms"><span class="gui guimenuitem">Save Clipboard Image…</span></dt>
+<dd class="terms">
+          <p class="para">Available from the <span class="gui guimenu">File</span> menu. Saves image pixels copied by Geeqie or another application, such as a screenshot tool, to a PNG file. Transparency is preserved. This command requires image data on the clipboard; copied file paths are not opened or copied. It does not restore the original file's camera metadata or sidecar files.</p>
+          <p class="para">The save dialog defaults to the current folder and a timestamped filename ending in <span class="code literal">.png</span>. Confirming the destination saves the image and selects it in the originating Geeqie window. The image read when the command was selected is saved even if the clipboard contents change while the dialog is open.</p>
+        </dd>
 </dl></div></div></div></div>
-<p class="para">The clipboard used for path and file commands is controlled by the <span class="em emphasis"><a class="link" href="GuideOptionsBehavior.html#Behaviour" title="Behavior">Copy path clipboard selection</a></span> preference. <span class="gui guimenuitem">Copy Image</span> always uses the standard clipboard.</p>
+<p class="para">The clipboard used for path and file commands is controlled by the <span class="em emphasis"><a class="link" href="GuideOptionsBehavior.html#Behaviour" title="Behavior">Copy path clipboard selection</a></span> preference. <span class="gui guimenuitem">Copy Image</span> and <span class="gui guimenuitem">Save Clipboard Image…</span> always use the standard clipboard.</p>
 </div></div>
 </div></section><section id="TheCopyMovedialog" class="section"><div class="inner">
 <div class="hgroup pagewide"><h2 class="title">The Copy/Move dialog</h2></div>

@@ -239,7 +239,7 @@ document.addEventListener('DOMContentLoaded', function() {
 </div></section><section id="Shortcutslist" class="section"><div class="inner">
 <div class="hgroup pagewide"><h3 class="title">Shortcuts</h3></div>
 <div class="region"><div class="contents pagewide">
-<p class="para">This is a list of shortcuts (bookmarks) to commonly used folders, images and collections. A context menu will appear by right clicking on an item, or pressing the menu key when the item has the focus.</p>
+<p class="para">This is a list of shortcuts (bookmarks) to commonly used folders, images and collections. A context menu will appear by right clicking on an item, or pressing the menu key when the item has the focus. Unavailable destinations appear dimmed and cannot be opened. Their context menus remain available for editing, reordering, or removal. Available shortcuts are displayed first and unavailable shortcuts last, preserving your saved order within each group. Availability checks do not change the saved order. Move up and Move down reorder shortcuts within their current group. Availability is checked when the pane is shown, when its window becomes active, and before opening a shortcut. Destinations on disconnected drives remain saved and become usable again when they return.</p>
 <p class="para">Folders or images can be added to the list by activating the Add button at the bottom of the pane, or dragging a folder or image onto the list.</p>
 <p class="para">Drop files onto a folder shortcut to copy or move them to that folder. Ctrl requests Copy and Shift requests Move; without either modifier, the drag-and-drop preference determines whether to ask or perform an action. Dropping files onto a collection shortcut appends them to the collection without moving the source files. Image shortcuts and missing destinations do not accept files. Drop onto an empty area of the list to add a new shortcut.</p>
 <p class="para">
@@ -370,38 +370,21 @@ document.addEventListener('DOMContentLoaded', function() {
                 <span class="inlinegraphic"><img src="edit-find.png"></span>
               </span>
             </td>
-<td class="td-colsep td-rowsep">Find duplicates</td>
+<td class="td-colsep td-rowsep">Find duplicates…</td>
 <td class="td-rowsep">
-              <p class="para">
-                This will open a new
-                <span class="em emphasis"><a class="link" href="GuideImageSearchFindingDuplicates.html" title="Finding Duplicates">find duplicates</a></span>
-                window containing all images in the selected folder.
-              </p>
+              <p class="para">Choose whether to <span class="gui guilabel">Include subfolders</span>, then open a new
+                <a class="link" href="GuideImageSearchFindingDuplicates.html" title="Finding Duplicates">Find Duplicates</a>
+                window containing the selected folder's images.</p>
             </td>
 </tr>
 <tr>
-<td class="td-colsep td-rowsep">
-              <span class="gui guiicon">
-                <span class="inlinegraphic"><img src="edit-find.png"></span>
-              </span>
-            </td>
-<td class="td-colsep td-rowsep">Find duplicates recursive</td>
-<td class="td-rowsep">
-              <p class="para">
-                This will open a new
-                <span class="em emphasis"><a class="link" href="GuideImageSearchFindingDuplicates.html" title="Finding Duplicates">find duplicates</a></span>
-                window containing all image in the selected folder, and all images in the sub folders of that folder.
-              </p>
-            </td>
-</tr>
-<tr class="shade">
 <td class="td-colsep td-rowsep"></td>
 <td class="td-colsep td-rowsep">New folder</td>
 <td class="td-rowsep">
               <p class="para">Creates a new folder that is a sub folder of the selected folder.</p>
             </td>
 </tr>
-<tr>
+<tr class="shade">
 <td class="td-colsep td-rowsep"></td>
 <td class="td-colsep td-rowsep">Rename</td>
 <td class="td-rowsep">
@@ -416,7 +399,7 @@ document.addEventListener('DOMContentLoaded', function() {
 </div>
             </td>
 </tr>
-<tr class="shade">
+<tr>
 <td class="td-colsep td-rowsep">
               <span class="gui guiicon">
                 <span class="inlinegraphic"><img src="edit-delete.png"></span>
@@ -427,7 +410,7 @@ document.addEventListener('DOMContentLoaded', function() {
               <p class="para">Delete file or folder</p>
             </td>
 </tr>
-<tr>
+<tr class="shade">
 <td class="td-colsep td-rowsep"></td>
 <td class="td-colsep td-rowsep">Copy path</td>
 <td class="td-rowsep">
@@ -438,35 +421,35 @@ document.addEventListener('DOMContentLoaded', function() {
               </p>
             </td>
 </tr>
-<tr class="shade">
+<tr>
 <td class="td-colsep td-rowsep"></td>
 <td class="td-colsep td-rowsep">Copy path unquoted</td>
 <td class="td-rowsep">
               <p class="para">Copy selected item-path(s) to clipboard. The data will not be enclosed in quotes.</p>
             </td>
 </tr>
-<tr>
+<tr class="shade">
 <td class="td-colsep td-rowsep"></td>
 <td class="td-colsep td-rowsep">View as list</td>
 <td class="td-rowsep">
               <p class="para">Switches to list tree mode of the folder pane.</p>
             </td>
 </tr>
-<tr class="shade">
+<tr>
 <td class="td-colsep td-rowsep"></td>
 <td class="td-colsep td-rowsep">View as tree</td>
 <td class="td-rowsep">
               <p class="para">Switches to tree mode of the folder pane.</p>
             </td>
 </tr>
-<tr>
+<tr class="shade">
 <td class="td-colsep td-rowsep"></td>
 <td class="td-colsep td-rowsep">Show hidden files</td>
 <td class="td-rowsep">
               <p class="para">Switches to list tree mode of the folder pane.</p>
             </td>
 </tr>
-<tr class="shade">
+<tr>
 <td class="td-colsep">
               <span class="gui guiicon">
                 <span class="inlinegraphic"><img src="view-refresh.png"></span>
@@ -485,8 +468,9 @@ document.addEventListener('DOMContentLoaded', function() {
 </div></section><section id="Draganddrop" class="section"><div class="inner">
 <div class="hgroup pagewide"><h2 class="title">Drag and drop</h2></div>
 <div class="region"><div class="contents pagewide">
-<p class="para">Image files can be dropped onto folders displayed in the folder pane. A menu will appear allowing you to select to move or copy the dropped images into the target folder. The list will automatically scroll up or down when the drag pointer is near the respective top or bottom of the list. When in tree mode, hovering over a folder for a brief period of time will expand that folder.</p>
-<p class="para">A folder can be dragged onto another folder in the same folder pane or in another Geeqie window to copy or move it there. The entire folder is transferred, including hidden files, sidecars, and subfolders, regardless of the file display filters. The action follows the drag and drop preference, with a Copy/Move/Cancel menu when the preference is Ask.</p>
+<p class="para">Image files can be dropped onto folders displayed in the folder pane. A popup menu will appear allowing you to select to move or copy the dropped images into the target folder. The list will automatically scroll up or down when the drag pointer is near the respective top or bottom of the list. When in tree mode, hovering over a folder for a brief period of time will expand that folder.</p>
+<p class="para">A folder can be dragged onto another folder in the same folder pane or in another Geeqie window to copy or move it there. The entire folder is transferred, including hidden files, sidecars, and subfolders, regardless of the file display filters. The action follows the drag and drop preference, with a Copy/Move/Cancel popup menu when the preference is Ask.</p>
+<p class="para">The drop menu does not grab input from other applications. Click an action or Cancel, click elsewhere in Geeqie, or press Escape while Geeqie has keyboard focus to dismiss it. After Geeqie has received focus, switching to another application also dismisses the menu.</p>
 <p class="para">Transfer one folder at a time. If a folder with the same name already exists at the destination, choose Merge to combine their contents, or Duplicate to keep the incoming folder separate as <span class="file filename">Folder (Copy)</span>. If that name already exists, Duplicate uses <span class="file filename">Folder (Copy 2)</span> or the next available number. The transfer still follows your original Copy or Move action. Existing destination folders keep their attributes. A folder cannot be transferred into itself or one of its subfolders. Progress is displayed and the operation can be canceled.</p>
 <p class="para">Within a folder merge, matching subfolders also offer Merge or Duplicate. Other name conflicts offer Skip, Rename, Duplicate, and Cancel. Skip leaves the source item in place. Rename transfers it using the name you enter. Duplicate automatically chooses an unused name, such as <span class="file filename">image (Copy).jpg</span>, preserving the file extension. Existing files are never replaced, and symbolic links at the destination are not followed as folders.</p>
 <p class="para">Select Apply this action to all files to repeat Skip or Duplicate for all remaining conflicts in this transfer. Selecting it with Merge repeats Merge for subsequent folder conflicts. Rename remains a manual action for one item. These choices are reset for the next transfer. Cancel always stops the transfer.</p>

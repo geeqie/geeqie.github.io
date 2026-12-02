@@ -334,7 +334,10 @@ The name of a collection, with or without either path or extension (.gqv) may be
 <p class="para">If more than one file is on the command line:</p>
 
 <p class="para">If they are in the same folder, that folder will be opened and those files will be selected.
-If they are not in the same folder, a new Collection containing those files will be opened.</p>
+If they are not in the same folder, a new Collection containing those files will be opened in the main window.
+This initial Collection does not prompt to be saved when closing or leaving it.
+Changing its membership or order marks it modified and enables the normal save prompt.
+It can also be saved explicitly without making changes.</p>
 
 <p class="para">To run Geeqie as a new instance, use:
 GQ_NEW_INSTANCE=y[es] geeqie
@@ -367,6 +370,8 @@ information.</p></div></div>
 </div></section>
   </p>
 <p class="para">Use <span class="code literal">--color-scheme=system|light|dark</span> to override the interface color scheme for the running session. This does not change the saved <a class="link" href="GuideOptionsGeneral.html#PreferencesColorScheme" title="Color scheme">Color scheme preference</a>.</p>
+<p class="para">Debug builds support <span class="code literal">--debug-domains=thumbnails,cache</span> to restrict debug messages to selected subsystems. Available domains are <span class="code literal">general</span>, <span class="code literal">thumbnails</span>, <span class="code literal">cache</span>, <span class="code literal">image</span>, <span class="code literal">render</span>, <span class="code literal">metadata</span>, <span class="code literal">files</span>, <span class="code literal">ui</span>, <span class="code literal">duplicates</span>, <span class="code literal">config</span>, <span class="code literal">collections</span>, and <span class="code literal">external</span>; <span class="code literal">all</span> restores the default and <span class="code literal">none</span> disables ordinary debug messages. Use this together with <span class="code literal">--debug=1</span> through <span class="code literal">--debug=4</span> to set verbosity. Startup and general lifecycle messages belong to <span class="code literal">general</span>. The filter affects the running session and does not suppress ordinary warnings or errors.</p>
+<p class="para">Debug records include elapsed time, domain, verbosity, process ID, and a session-local thread number. Use <span class="code literal">--debug-source=on</span> to include source file, line, and function, or <span class="code literal">--debug-source=off</span> to disable source locations. This is independent of verbosity and can also be changed with the log window's <span class="gui guilabel">Source</span> toggle. The <span class="gui guilabel">Delta</span> toggle controls per-thread intervals between records; elapsed timestamps are always present.</p>
 <div class="links sectionlinks" role="navigation"><ul>
 <li class="links"><a class="xref" href="GuideReferenceCommandLine.html#BashCompletion" title="Bash Completion">Bash Completion</a></li>
 <li class="links"><a class="xref" href="GuideReferenceCommandLine.html#IndependentInstances" title="Independent Instances">Independent Instances</a></li>
@@ -379,6 +384,8 @@ information.</p></div></div>
 <p class="para">Geeqie provides Bash completion for command line options, action names, and image filenames. Type <span class="code literal">geeqie --</span> and press <span class="key keycap"><kbd>Tab</kbd></span> twice to list available options.</p>
 <p class="para">Install the <span class="code literal">bash-completion</span> package on the host and ensure it is enabled in your interactive Bash shell. On Ubuntu, install it with:</p>
 <div class="code"><pre class="contents"><code>sudo apt install bash-completion</code></pre></div>
+<p class="para"><span class="code literal">geeqie --bash-completion</span> writes the bundled script to standard output without opening a window or loading configuration. Use this option alone. <span class="code literal">--bash-completion=COMMAND</span> registers completion for a named launcher, with a separate function and data so multiple Geeqie installations can coexist. Native and Snap installations continue to use their packaged script.</p>
+<p class="para">The following wrappers provide distinct host commands. Completion applies to the wrapper command, rather than arguments after <span class="code literal">flatpak run</span> or arbitrary AppImage filenames. Filename completion uses files visible to the host shell; sandbox permissions still control which files Geeqie can open.</p>
 </div>
 <section id="BashCompletionSnap" class="section"><div class="inner">
 <div class="hgroup pagewide"><h3 class="title">Snap</h3></div>
@@ -390,34 +397,30 @@ information.</p></div></div>
 </div></section><section id="BashCompletionFlatpak" class="section"><div class="inner">
 <div class="hgroup pagewide"><h3 class="title">Flatpak</h3></div>
 <div class="region"><div class="contents pagewide">
-<p class="para">To use Geeqie's Bash completion with Flatpak, create a host-side command named <span class="cmd command">geeqie</span> and install the completion script on the host. A script installed inside the Flatpak is not automatically loaded by your host shell.</p>
-<p class="para">Create the directory <span class="file filename">$HOME/.local/bin</span> if necessary, and save the following wrapper as <span class="file filename">$HOME/.local/bin/geeqie</span>:</p>
+<p class="para">Create <span class="file filename">$HOME/.local/bin</span> if necessary and save this wrapper as <span class="file filename">$HOME/.local/bin/geeqie-flatpak</span>. Ensure that directory is on your <span class="code literal">PATH</span>:</p>
 <div class="code"><pre class="contents"><code>#!/bin/sh
 exec flatpak run org.geeqie.Geeqie "$@"</code></pre></div>
-<p class="para">Make it executable and ensure <span class="file filename">$HOME/.local/bin</span> is on your <span class="code literal">PATH</span>:</p>
-<div class="code"><pre class="contents"><code>chmod +x "$HOME/.local/bin/geeqie"</code></pre></div>
-<p class="para">Obtain the Geeqie source archive matching your Flatpak version from the <a href="https://github.com/BestImageViewer/geeqie/releases" class="ulink" title="https://github.com/BestImageViewer/geeqie/releases">release downloads</a>. Install its completion script on the host, replacing the source path below with your source directory:</p>
-<div class="code"><pre class="contents"><code>mkdir -p "${XDG_DATA_HOME:-$HOME/.local/share}/bash-completion/completions"
-cp /path/to/geeqie-source/data/completions/geeqie \
-   "${XDG_DATA_HOME:-$HOME/.local/share}/bash-completion/completions/geeqie"</code></pre></div>
-<p class="para">Start a new Bash shell and check <span class="code literal">command -v geeqie</span> to confirm it selects your wrapper. Type <span class="code literal">geeqie --</span> and press <span class="key keycap"><kbd>Tab</kbd></span> twice. After triggering completion, <span class="code literal">complete -p geeqie</span> should show <span class="code literal">_geeqie</span>. These instructions register completion for the wrapper, not for arguments after <span class="code literal">flatpak run org.geeqie.Geeqie</span>.</p>
-<p class="para">Update the completion script when you update the Flatpak. Filename completion uses files visible to the host shell; the Flatpak's filesystem permissions still determine which files Geeqie can open.</p>
+<p class="para">Make the wrapper executable.</p>
+<div class="code"><pre class="contents"><code>chmod +x "$HOME/.local/bin/geeqie-flatpak"
+mkdir -p "${XDG_DATA_HOME:-$HOME/.local/share}/bash-completion/completions"
+flatpak run org.geeqie.Geeqie --bash-completion=geeqie-flatpak \
+    &gt; "${XDG_DATA_HOME:-$HOME/.local/share}/bash-completion/completions/geeqie-flatpak"</code></pre></div>
+<p class="para">Start a new Bash shell, type <span class="code literal">geeqie-flatpak --</span>, and press <span class="key keycap"><kbd>Tab</kbd></span> twice. After triggering completion, <span class="code literal">complete -p geeqie-flatpak</span> shows its registered function. Regenerate the completion file after upgrading Geeqie. Update the wrapper if the executable moves.</p>
 </div></div>
 </div></section><section id="BashCompletionAppImage" class="section"><div class="inner">
 <div class="hgroup pagewide"><h3 class="title">AppImage</h3></div>
 <div class="region"><div class="contents pagewide">
 <p class="para">An AppImage does not need to be extracted to use Bash completion. The completion script runs in the host shell, separately from the AppImage.</p>
-<p class="para">Make the AppImage executable and create a symbolic link named <span class="cmd command">geeqie</span> in a directory on your <span class="code literal">PATH</span>. For example, replace the AppImage path below with its actual absolute path, and ensure <span class="file filename">$HOME/.local/bin</span> is on your <span class="code literal">PATH</span>:</p>
-<div class="code"><pre class="contents"><code>chmod +x /absolute/path/to/Geeqie.AppImage
-mkdir -p "$HOME/.local/bin"
-ln -s /absolute/path/to/Geeqie.AppImage "$HOME/.local/bin/geeqie"</code></pre></div>
-<p class="para">The <span class="cmd command">geeqie-download-appimage.sh</span> downloader already creates a <span class="cmd command">geeqie</span> link in <span class="file filename">$HOME/bin</span>. If you use that link, ensure <span class="file filename">$HOME/bin</span> is on your <span class="code literal">PATH</span>.</p>
-<p class="para">Obtain the Geeqie source archive matching your AppImage version from the <a href="https://github.com/BestImageViewer/geeqie/releases" class="ulink" title="https://github.com/BestImageViewer/geeqie/releases">release downloads</a>. Install its <span class="file filename">data/completions/geeqie</span> file on the host, replacing the source path below with your source directory:</p>
-<div class="code"><pre class="contents"><code>mkdir -p "${XDG_DATA_HOME:-$HOME/.local/share}/bash-completion/completions"
-cp /path/to/geeqie-source/data/completions/geeqie \
-   "${XDG_DATA_HOME:-$HOME/.local/share}/bash-completion/completions/geeqie"</code></pre></div>
-<p class="para">Start a new Bash shell, type <span class="code literal">geeqie --</span>, and press <span class="key keycap"><kbd>Tab</kbd></span> twice. Use the command named <span class="cmd command">geeqie</span>; the script does not register completion for arbitrary AppImage filenames. After triggering completion, <span class="code literal">complete -p geeqie</span> should show <span class="code literal">_geeqie</span>.</p>
-<p class="para">Update the completion script when you update the AppImage so that the available options and actions stay current. If you have already extracted an AppImage, you can use its <span class="file filename">squashfs-root/usr/share/bash-completion/completions/geeqie</span> file instead of the source copy.</p>
+<p class="para"><a href="https://github.com/mijorus/gearlever" class="ulink" title="https://github.com/mijorus/gearlever">Gear Lever</a> and <a href="https://github.com/TheAssassin/AppImageLauncher" class="ulink" title="https://github.com/TheAssassin/AppImageLauncher">AppImageLauncher</a> can manage AppImages and create desktop application-menu entries. <a href="https://github.com/AppImageCommunity/AppImageUpdate" class="ulink" title="https://github.com/AppImageCommunity/AppImageUpdate">AppImageUpdate</a> provides graphical and command-line updates for AppImages with embedded update information. See the <a href="https://github.com/BestImageViewer/geeqie/blob/master/INSTALL.md#appimages" class="ulink" title="https://github.com/BestImageViewer/geeqie/blob/master/INSTALL.md#appimages">installation instructions</a>. Desktop integration does not install Bash completion; use the host command and completion script described here.</p>
+<p class="para">Create <span class="file filename">$HOME/.local/bin</span> if necessary and save this wrapper as <span class="file filename">$HOME/.local/bin/geeqie-appimage</span>. Ensure that directory is on your <span class="code literal">PATH</span>:</p>
+<div class="code"><pre class="contents"><code>#!/bin/sh
+exec "/absolute/path/to/Geeqie.AppImage" "$@"</code></pre></div>
+<p class="para">Replace the example path with the AppImage’s actual absolute path. Make both the wrapper and the AppImage executable.</p>
+<div class="code"><pre class="contents"><code>chmod +x "/absolute/path/to/Geeqie.AppImage" "$HOME/.local/bin/geeqie-appimage"
+mkdir -p "${XDG_DATA_HOME:-$HOME/.local/share}/bash-completion/completions"
+"/absolute/path/to/Geeqie.AppImage" --bash-completion=geeqie-appimage \
+    &gt; "${XDG_DATA_HOME:-$HOME/.local/share}/bash-completion/completions/geeqie-appimage"</code></pre></div>
+<p class="para">Start a new Bash shell, type <span class="code literal">geeqie-appimage --</span>, and press <span class="key keycap"><kbd>Tab</kbd></span> twice. After triggering completion, <span class="code literal">complete -p geeqie-appimage</span> shows its registered function. Regenerate the completion file after upgrading Geeqie. Update the wrapper if the executable moves.</p>
 </div></div>
 </div></section>
 </div>

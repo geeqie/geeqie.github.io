@@ -27,6 +27,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <div class="hgroup pagewide"><h2 class="title">Overlay Screen Display</h2></div>
 <div class="region"><div class="contents pagewide">
 <p class="para">The contents of the Overlay Screen Display is defined by the Image Overlay Template. This template is easily customised to  display a wide range of data.</p>
+<p class="para">Long lines automatically wrap to the available width of the image pane, taking the overlay's horizontal offset and padding into account. This applies to descriptions, filenames, keywords, and other text. Wrapping prefers word boundaries and splits long unbroken text when necessary. Explicit line breaks and text formatting are preserved, and the layout adjusts when the pane is resized or enters fullscreen. Short overlays keep their compact size. Very long text can still extend beyond the available height; the OSD does not provide scrolling.</p>
 <p class="para">
       The format of each entry is:
       <div class="code"><pre class="contents"><code>%tag[:max_length][:extra]%</code></pre></div>
@@ -151,6 +152,7 @@ document.addEventListener('DOMContentLoaded', function() {
       parameter. The following example will truncate the displayed data to 20 characters and will add 3 dots at the end to denote the truncation.
       <div class="code"><pre class="contents"><code>%formatted.Camera:20%</code></pre></div>
     </p>
+<p class="para">Automatic wrapping does not override an explicit length limit. To display the full description rather than a shortened value, use <span class="code literal">%description%</span> without a <span class="code literal">:max_length</span> parameter.</p>
 <p class="para">
       If two or more variables are connected with the
       <span class="code">|</span>

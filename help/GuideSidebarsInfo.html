@@ -281,6 +281,8 @@ document.addEventListener('DOMContentLoaded', function() {
     </p>
 <p class="para">Any metadata tag can be displayed in any pane - the pane titles merely exist as an organisational aide.</p>
 <p class="para">It is possible to reorganise the data displayed by drag-and-dropping any item within a pane, or from one pane to another (although in some cases it makes little sense to do so).</p>
+<p class="para">The default Exif pane includes Digital zoom after the focal-length fields. Existing saved panes are not updated automatically. To add it manually, right-click an entry in the Exif pane and select <span class="gui guimenuitem">Add entry</span>. Enter <span class="code literal">formatted.DigitalZoomRatio</span> as the key, leave the title empty to use the default label, enable <span class="gui guilabel">Show only if set</span>, and leave <span class="gui guilabel">Editable (supported only for XMP)</span> disabled. Click <span class="gui guibutton">OK</span>, then drag the new entry into the desired position. To see the entry while positioning it, use an image with a nonzero digital-zoom ratio or temporarily enable <span class="gui guimenuitem">Show hidden entries</span> in the context menu.</p>
+<p class="para">If a raw <span class="code literal">Exif.Photo.DigitalZoomRatio</span> entry is already present, use <span class="gui guimenuitem">Configure</span> to change its key to <span class="code literal">formatted.DigitalZoomRatio</span> instead of adding a duplicate.</p>
 <p class="para">
       <div class="note" title="Note">
 <svg width="24" height="24" version="1.1">
@@ -343,95 +345,99 @@ document.addEventListener('DOMContentLoaded', function() {
 <td class="td-rowsep">Focal length 35mm</td>
 </tr>
 <tr>
+<td class="td-colsep td-rowsep">formatted.DigitalZoomRatio</td>
+<td class="td-rowsep">Digital zoom ratio, for example 1.5×. Missing values, zero (digital zoom not used), and invalid rational values are hidden when Show only if set is enabled. An explicit ratio of 1 is displayed as 1.0×. The raw Exif.Photo.DigitalZoomRatio value is unchanged.</td>
+</tr>
+<tr class="shade">
 <td class="td-colsep td-rowsep">formatted.SubjectDistance</td>
 <td class="td-rowsep">Subject distance</td>
 </tr>
-<tr class="shade">
+<tr>
 <td class="td-colsep td-rowsep">formatted.Flash</td>
 <td class="td-rowsep">Flash</td>
 </tr>
-<tr>
+<tr class="shade">
 <td class="td-colsep td-rowsep">formatted.Resolution</td>
 <td class="td-rowsep">Resolution</td>
 </tr>
-<tr class="shade">
+<tr>
 <td class="td-colsep td-rowsep">formatted.ColorProfile</td>
 <td class="td-rowsep">Color profile</td>
 </tr>
-<tr>
+<tr class="shade">
 <td class="td-colsep td-rowsep">formatted.GPSAltitude</td>
 <td class="td-rowsep">Altitude above sea level</td>
 </tr>
-<tr class="shade">
+<tr>
 <td class="td-colsep td-rowsep">formatted.GPSPosition</td>
 <td class="td-rowsep">Latitude, Longitude</td>
 </tr>
-<tr>
+<tr class="shade">
 <td class="td-colsep td-rowsep">formatted.localtime</td>
 <td class="td-rowsep">
               Local time corrected for UTC offset, DST correction
               <sup class="footnote"><a class="footnote" href="#ref1" id="-noteref-ref1">4</a></sup>
             </td>
 </tr>
-<tr class="shade">
+<tr>
 <td class="td-colsep td-rowsep">formatted.timezone</td>
 <td class="td-rowsep">
               Timezone indicated by GPS lat/long values
               <sup class="footnote"><a class="footnote" href="#ref1" id="-noteref-ref1">5</a></sup>
             </td>
 </tr>
-<tr>
+<tr class="shade">
 <td class="td-colsep td-rowsep">formatted.countryname</td>
 <td class="td-rowsep">ISO 3166 country name indicated by GPS lat/long values</td>
 </tr>
-<tr class="shade">
+<tr>
 <td class="td-colsep td-rowsep">formatted.countrycode</td>
 <td class="td-rowsep">ISO 3166 two-letter abbreviated country name indicated by GPS lat/long values</td>
 </tr>
-<tr>
+<tr class="shade">
 <td class="td-colsep td-rowsep">file.size</td>
 <td class="td-rowsep">file size in bytes</td>
 </tr>
-<tr class="shade">
+<tr>
 <td class="td-colsep td-rowsep">file.date</td>
 <td class="td-rowsep">file date and time in human readable form</td>
 </tr>
-<tr>
+<tr class="shade">
 <td class="td-colsep td-rowsep">file.mode</td>
 <td class="td-rowsep">file mode flags</td>
 </tr>
-<tr class="shade">
+<tr>
 <td class="td-colsep td-rowsep">file.ctime</td>
 <td class="td-rowsep">refer to operating system documentation for the meaning of ctime</td>
 </tr>
-<tr>
+<tr class="shade">
 <td class="td-colsep td-rowsep">file.owner</td>
 <td class="td-rowsep">the file's owner. Refer to operating system documentation for the meaning of file permissions</td>
 </tr>
-<tr class="shade">
+<tr>
 <td class="td-colsep td-rowsep">file.group</td>
 <td class="td-rowsep">the file's group. Refer to operating system documentation for the meaning of file permissions</td>
 </tr>
-<tr>
+<tr class="shade">
 <td class="td-colsep td-rowsep">file.class</td>
 <td class="td-rowsep">the file's class e.g. Image, RAW image etc.</td>
 </tr>
-<tr class="shade">
+<tr>
 <td class="td-colsep td-rowsep">file.link</td>
 <td class="td-rowsep">if the file is a symbolic link, shows the path of the source file</td>
 </tr>
-<tr>
+<tr class="shade">
 <td class="td-colsep td-rowsep">file.page_no</td>
 <td class="td-rowsep">if the file is a multi-page file, e.g. .tiff, the current page number and page total is displayed (e.g. [2/10])</td>
 </tr>
-<tr class="shade">
+<tr>
 <td class="td-colsep td-rowsep">lua.lensID</td>
 <td class="td-rowsep">
               lens identification data
               <sup class="footnote"><a class="footnote" href="#lensid" id="-noteref-lensid">6</a></sup>
             </td>
 </tr>
-<tr>
+<tr class="shade">
 <td class="td-colsep">lua.&lt;lua script&gt;</td>
 <td>
               Call a lua script
