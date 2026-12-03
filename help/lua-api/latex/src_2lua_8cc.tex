@@ -1,0 +1,525 @@
+\doxysection{src/lua.cc File Reference}
+\label{src_2lua_8cc}\index{src/lua.cc@{src/lua.cc}}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+static int \textbf{ lua\+\_\+check\+\_\+integer\+\_\+range} (lua\+\_\+\+State $\ast$state, int index, int minimum, int maximum)
+\item 
+static void \textbf{ lua\+\_\+check\+\_\+write\+\_\+access} (lua\+\_\+\+State $\ast$state)
+\item 
+static gchar $\ast$ \textbf{ lua\+\_\+execute} (File\+Data $\ast$fd, const gchar $\ast$file, const gchar $\ast$function, GList $\ast$selection, Collection\+Data $\ast$collection, GError $\ast$$\ast$error, bool allow\+\_\+writes)
+\begin{DoxyCompactList}\small\item\em Call a lua function to get a single value. \end{DoxyCompactList}\item 
+static int \textbf{ lua\+\_\+exif\+\_\+get\+\_\+datum} (lua\+\_\+\+State $\ast$L)
+\begin{DoxyCompactList}\small\item\em Interface for EXIF data. \end{DoxyCompactList}\item 
+static int \textbf{ lua\+\_\+file\+\_\+gc} (lua\+\_\+\+State $\ast$L, const char $\ast$type)
+\item 
+static int \textbf{ lua\+\_\+image\+\_\+get\+\_\+comment} (lua\+\_\+\+State $\ast$L)
+\begin{DoxyCompactList}\small\item\em Get the image description, including pending metadata edits. \end{DoxyCompactList}\item 
+static int \textbf{ lua\+\_\+image\+\_\+get\+\_\+date} (lua\+\_\+\+State $\ast$L)
+\begin{DoxyCompactList}\small\item\em Get file date of selected image. \end{DoxyCompactList}\item 
+static int \textbf{ lua\+\_\+image\+\_\+get\+\_\+dimensions} (lua\+\_\+\+State $\ast$L)
+\begin{DoxyCompactList}\small\item\em Get pixel width and height before orientation, or nil if unavailable. \end{DoxyCompactList}\item 
+static int \textbf{ lua\+\_\+image\+\_\+get\+\_\+exif} (lua\+\_\+\+State $\ast$L)
+\begin{DoxyCompactList}\small\item\em Get exif structure of selected image. \end{DoxyCompactList}\item 
+static int \textbf{ lua\+\_\+image\+\_\+get\+\_\+extension} (lua\+\_\+\+State $\ast$L)
+\begin{DoxyCompactList}\small\item\em Get file extension of selected image. \end{DoxyCompactList}\item 
+static int \textbf{ lua\+\_\+image\+\_\+get\+\_\+format} (lua\+\_\+\+State $\ast$L)
+\begin{DoxyCompactList}\small\item\em Get the loader\textquotesingle{}s detected format name, or nil if unavailable. \end{DoxyCompactList}\item 
+static int \textbf{ lua\+\_\+image\+\_\+get\+\_\+keywords} (lua\+\_\+\+State $\ast$L)
+\begin{DoxyCompactList}\small\item\em Get keywords as a Lua array, including pending metadata edits. \end{DoxyCompactList}\item 
+static int \textbf{ lua\+\_\+image\+\_\+get\+\_\+marks} (lua\+\_\+\+State $\ast$L)
+\begin{DoxyCompactList}\small\item\em Get marks of selected image. \end{DoxyCompactList}\item 
+static int \textbf{ lua\+\_\+image\+\_\+get\+\_\+name} (lua\+\_\+\+State $\ast$L)
+\begin{DoxyCompactList}\small\item\em Get full filename of selected image. \end{DoxyCompactList}\item 
+static int \textbf{ lua\+\_\+image\+\_\+get\+\_\+orientation} (lua\+\_\+\+State $\ast$L)
+\begin{DoxyCompactList}\small\item\em Get effective EXIF orientation (1 to 8), including user rotation. \end{DoxyCompactList}\item 
+static int \textbf{ lua\+\_\+image\+\_\+get\+\_\+path} (lua\+\_\+\+State $\ast$L)
+\begin{DoxyCompactList}\small\item\em Get full path of selected image. \end{DoxyCompactList}\item 
+static int \textbf{ lua\+\_\+image\+\_\+get\+\_\+rating} (lua\+\_\+\+State $\ast$L)
+\begin{DoxyCompactList}\small\item\em Get the rating (-\/1 to 5), defaulting to 0 for an unrated image. \end{DoxyCompactList}\item 
+static int \textbf{ lua\+\_\+image\+\_\+get\+\_\+size} (lua\+\_\+\+State $\ast$L)
+\begin{DoxyCompactList}\small\item\em Get file size of selected image. \end{DoxyCompactList}\item 
+static int \textbf{ lua\+\_\+image\+\_\+get\+\_\+text} (lua\+\_\+\+State $\ast$L, const char $\ast$key)
+\begin{DoxyCompactList}\small\item\em Get the first plain-\/text metadata value, or nil if absent. \end{DoxyCompactList}\item 
+static int \textbf{ lua\+\_\+image\+\_\+get\+\_\+title} (lua\+\_\+\+State $\ast$L)
+\begin{DoxyCompactList}\small\item\em Get the image title, including pending metadata edits. \end{DoxyCompactList}\item 
+static int \textbf{ lua\+\_\+image\+\_\+set\+\_\+keywords} (lua\+\_\+\+State $\ast$state)
+\begin{DoxyCompactList}\small\item\em Replace keywords through Geeqie\textquotesingle{}s normal metadata write queue. \end{DoxyCompactList}\item 
+static int \textbf{ lua\+\_\+image\+\_\+set\+\_\+mark} (lua\+\_\+\+State $\ast$state)
+\begin{DoxyCompactList}\small\item\em Set one mark using one-\/based mark numbers (1 to 10). \end{DoxyCompactList}\item 
+static int \textbf{ lua\+\_\+image\+\_\+set\+\_\+rating} (lua\+\_\+\+State $\ast$state)
+\begin{DoxyCompactList}\small\item\em Queue a rating (-\/1 rejected, 0 unrated, 1 to 5 stars). \end{DoxyCompactList}\item 
+static void \textbf{ lua\+\_\+push\+\_\+image} (lua\+\_\+\+State $\ast$state, File\+Data $\ast$fd)
+\item 
+gchar $\ast$ \textbf{ lua\+\_\+run\+\_\+action} (File\+Data $\ast$fd, const gchar $\ast$file, GList $\ast$selection, Collection\+Data $\ast$collection, GError $\ast$$\ast$error)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+static const lua\+L\+\_\+\+Reg \textbf{ exif\+\_\+methods} [$\,$]
+\begin{DoxyCompactList}\small\item\em {\bfseries{exif\+:}} table and methods ~\newline
+Call by e.\+g. ~\newline
+\doxyref{$<$exif-\/structure$>$\+:get\+\_\+datum() }{p.}{src_2lua_8cc_ac9ce283551bf63c8147cb780bff5d209} ~\newline
+where $<$exif-\/structure$>$ is the output of \doxyref{Image\+:get\+\_\+exif() }{p.}{src_2lua_8cc_a085dc763b1a2fc6e8eeb4e0bb315268e} \end{DoxyCompactList}\item 
+static const lua\+L\+\_\+\+Reg \textbf{ image\+\_\+methods} [$\,$]
+\begin{DoxyCompactList}\small\item\em {\bfseries{Image\+:}} metatable and methods ~\newline
+Call by e.\+g. ~\newline
+path\+\_\+name = \doxyref{Image\+:getpath() }{p.}{src_2lua_8cc_a65ddfd7d38490cdb6d21d1d09408c253} ~\newline
+where the keyword {\bfseries{Image}} represents the currently selected image \end{DoxyCompactList}\item 
+static bool \textbf{ lua\+\_\+action\+\_\+writes\+\_\+enabled} = false
+\item 
+static unsigned \textbf{ lua\+\_\+call\+\_\+depth} = 0
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+User API consists of the following namespaces\+:
+
+\doxyref{Image\+:}{p.}{src_2lua_8cc_ac8629eaf0c7d181e68644c972af0c5c4} basic image information
+
+{\bfseries{Selection}} and {\bfseries{Collection}}\+: arrays of image objects for actions
+
+\doxyref{$<$exif-\/structure$>$\+:get\+\_\+datum() }{p.}{src_2lua_8cc_ae65388773267617954dbff00feb3c479} get single exif parameter 
+
+\label{doc-func-members}
+\doxysubsection{Function Documentation}
+\index{lua.cc@{lua.cc}!lua\_check\_integer\_range@{lua\_check\_integer\_range}}
+\index{lua\_check\_integer\_range@{lua\_check\_integer\_range}!lua.cc@{lua.cc}}
+\doxysubsubsection{lua\_check\_integer\_range()}
+{\footnotesize\ttfamily \label{src_2lua_8cc_a07ac779526749fc8e8bfde8d8eaf556f} 
+int lua\+\_\+check\+\_\+integer\+\_\+range (\begin{DoxyParamCaption}\item[{lua\+\_\+\+State $\ast$}]{state}{, }\item[{int}]{index}{, }\item[{int}]{minimum}{, }\item[{int}]{maximum}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Referenced by \textbf{ lua\+\_\+image\+\_\+set\+\_\+mark()}, and \textbf{ lua\+\_\+image\+\_\+set\+\_\+rating()}.
+
+\index{lua.cc@{lua.cc}!lua\_check\_write\_access@{lua\_check\_write\_access}}
+\index{lua\_check\_write\_access@{lua\_check\_write\_access}!lua.cc@{lua.cc}}
+\doxysubsubsection{lua\_check\_write\_access()}
+{\footnotesize\ttfamily \label{src_2lua_8cc_a69022f4c58645583a4c360faeea63099} 
+void lua\+\_\+check\+\_\+write\+\_\+access (\begin{DoxyParamCaption}\item[{lua\+\_\+\+State $\ast$}]{state}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Require an explicitly invoked action before allowing a Geeqie edit. 
+
+References \textbf{ lua\+\_\+action\+\_\+writes\+\_\+enabled}.
+
+
+
+Referenced by \textbf{ lua\+\_\+image\+\_\+set\+\_\+keywords()}, \textbf{ lua\+\_\+image\+\_\+set\+\_\+mark()}, and \textbf{ lua\+\_\+image\+\_\+set\+\_\+rating()}.
+
+\index{lua.cc@{lua.cc}!lua\_execute@{lua\_execute}}
+\index{lua\_execute@{lua\_execute}!lua.cc@{lua.cc}}
+\doxysubsubsection{lua\_execute()}
+{\footnotesize\ttfamily \label{src_2lua_8cc_ae56725ae8eea0e0e29db4659a65d1944} 
+gchar $\ast$ lua\+\_\+execute (\begin{DoxyParamCaption}\item[{File\+Data $\ast$}]{fd}{, }\item[{const gchar $\ast$}]{file}{, }\item[{const gchar $\ast$}]{function}{, }\item[{GList $\ast$}]{selection}{, }\item[{Collection\+Data $\ast$}]{collection}{, }\item[{GError $\ast$$\ast$}]{error}{, }\item[{bool}]{allow\+\_\+writes}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Call a lua function to get a single value. 
+
+
+
+References \textbf{ lua\+\_\+action\+\_\+writes\+\_\+enabled}, \textbf{ lua\+\_\+call\+\_\+depth}, and \textbf{ lua\+\_\+push\+\_\+image()}.
+
+
+
+Referenced by \textbf{ lua\+\_\+run\+\_\+action()}.
+
+\index{lua.cc@{lua.cc}!lua\_exif\_get\_datum@{lua\_exif\_get\_datum}}
+\index{lua\_exif\_get\_datum@{lua\_exif\_get\_datum}!lua.cc@{lua.cc}}
+\doxysubsubsection{lua\_exif\_get\_datum()}
+{\footnotesize\ttfamily \label{src_2lua_8cc_ac9ce283551bf63c8147cb780bff5d209} 
+int lua\+\_\+exif\+\_\+get\+\_\+datum (\begin{DoxyParamCaption}\item[{lua\+\_\+\+State $\ast$}]{L}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Interface for EXIF data. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em L} & \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+{\itshape return} A single exif tag extracted from a structure output by the \doxyref{Image\+:get\+\_\+exif() }{p.}{src_2lua_8cc_a085dc763b1a2fc6e8eeb4e0bb315268e} command
+\end{DoxyReturn}
+e.\+g. ~\newline
+exif\+\_\+structure = Image\+:get\+\_\+exif(); ~\newline
+Date\+Time\+Digitized = exif\+\_\+structure\+:get\+\_\+datum("{}\+Exif.\+Photo.\+Date\+Time\+Digitized"{});
+
+Where {\itshape return} is\+: ~\newline
+Exif.\+Photo.\+Date\+Time\+Original = signed integer time\+\_\+t ~\newline
+Exif.\+Photo.\+Date\+Time\+Digitized = signed integer time\+\_\+t ~\newline
+otherwise char \index{lua.cc@{lua.cc}!lua\_file\_gc@{lua\_file\_gc}}
+\index{lua\_file\_gc@{lua\_file\_gc}!lua.cc@{lua.cc}}
+\doxysubsubsection{lua\_file\_gc()}
+{\footnotesize\ttfamily \label{src_2lua_8cc_a7e7cb947aa7703970f5a783d0957de95} 
+int lua\+\_\+file\+\_\+gc (\begin{DoxyParamCaption}\item[{lua\+\_\+\+State $\ast$}]{L}{, }\item[{const char $\ast$}]{type}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Release the file reference owned by an Image or Exif userdata. \index{lua.cc@{lua.cc}!lua\_image\_get\_comment@{lua\_image\_get\_comment}}
+\index{lua\_image\_get\_comment@{lua\_image\_get\_comment}!lua.cc@{lua.cc}}
+\doxysubsubsection{lua\_image\_get\_comment()}
+{\footnotesize\ttfamily \label{src_2lua_8cc_a099dd37a9ca15f8014b40d5911c6ef5d} 
+int lua\+\_\+image\+\_\+get\+\_\+comment (\begin{DoxyParamCaption}\item[{lua\+\_\+\+State $\ast$}]{L}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Get the image description, including pending metadata edits. 
+
+
+
+References \textbf{ lua\+\_\+image\+\_\+get\+\_\+text()}.
+
+\index{lua.cc@{lua.cc}!lua\_image\_get\_date@{lua\_image\_get\_date}}
+\index{lua\_image\_get\_date@{lua\_image\_get\_date}!lua.cc@{lua.cc}}
+\doxysubsubsection{lua\_image\_get\_date()}
+{\footnotesize\ttfamily \label{src_2lua_8cc_a44364b90fbb9ff09543f6fd0307f3a0a} 
+int lua\+\_\+image\+\_\+get\+\_\+date (\begin{DoxyParamCaption}\item[{lua\+\_\+\+State $\ast$}]{L}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Get file date of selected image. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em L} & \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+time\+\_\+t The file date in Unix timestamp format.
+\end{DoxyReturn}
+time\+\_\+t -\/ signed integer which represents the number of seconds since the start of the Unix epoch\+: midnight UTC of January 1, 1970 \index{lua.cc@{lua.cc}!lua\_image\_get\_dimensions@{lua\_image\_get\_dimensions}}
+\index{lua\_image\_get\_dimensions@{lua\_image\_get\_dimensions}!lua.cc@{lua.cc}}
+\doxysubsubsection{lua\_image\_get\_dimensions()}
+{\footnotesize\ttfamily \label{src_2lua_8cc_a28009130c81586a397238abaaa573299} 
+int lua\+\_\+image\+\_\+get\+\_\+dimensions (\begin{DoxyParamCaption}\item[{lua\+\_\+\+State $\ast$}]{L}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Get pixel width and height before orientation, or nil if unavailable. 
+
+\index{lua.cc@{lua.cc}!lua\_image\_get\_exif@{lua\_image\_get\_exif}}
+\index{lua\_image\_get\_exif@{lua\_image\_get\_exif}!lua.cc@{lua.cc}}
+\doxysubsubsection{lua\_image\_get\_exif()}
+{\footnotesize\ttfamily \label{src_2lua_8cc_a085dc763b1a2fc6e8eeb4e0bb315268e} 
+int lua\+\_\+image\+\_\+get\+\_\+exif (\begin{DoxyParamCaption}\item[{lua\+\_\+\+State $\ast$}]{L}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Get exif structure of selected image. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em L} & \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+An \#\+Exif\+Data data structure containing the entire exif data
+\end{DoxyReturn}
+To be used in conjunction with \doxyref{$<$exif-\/structure$>$\+:get\+\_\+datum() }{p.}{src_2lua_8cc_ac9ce283551bf63c8147cb780bff5d209} \index{lua.cc@{lua.cc}!lua\_image\_get\_extension@{lua\_image\_get\_extension}}
+\index{lua\_image\_get\_extension@{lua\_image\_get\_extension}!lua.cc@{lua.cc}}
+\doxysubsubsection{lua\_image\_get\_extension()}
+{\footnotesize\ttfamily \label{src_2lua_8cc_a87e2f0caafe7c3b7c56d3956d9fcc7c1} 
+int lua\+\_\+image\+\_\+get\+\_\+extension (\begin{DoxyParamCaption}\item[{lua\+\_\+\+State $\ast$}]{L}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Get file extension of selected image. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em L} & \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+char The file extension including preceding dot 
+\end{DoxyReturn}
+\index{lua.cc@{lua.cc}!lua\_image\_get\_format@{lua\_image\_get\_format}}
+\index{lua\_image\_get\_format@{lua\_image\_get\_format}!lua.cc@{lua.cc}}
+\doxysubsubsection{lua\_image\_get\_format()}
+{\footnotesize\ttfamily \label{src_2lua_8cc_ad2901fee2720bbb7ff29f40d42bf3e6c} 
+int lua\+\_\+image\+\_\+get\+\_\+format (\begin{DoxyParamCaption}\item[{lua\+\_\+\+State $\ast$}]{L}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Get the loader\textquotesingle{}s detected format name, or nil if unavailable. 
+
+\index{lua.cc@{lua.cc}!lua\_image\_get\_keywords@{lua\_image\_get\_keywords}}
+\index{lua\_image\_get\_keywords@{lua\_image\_get\_keywords}!lua.cc@{lua.cc}}
+\doxysubsubsection{lua\_image\_get\_keywords()}
+{\footnotesize\ttfamily \label{src_2lua_8cc_a2733aab19ee241ce902f80c7e33213ee} 
+int lua\+\_\+image\+\_\+get\+\_\+keywords (\begin{DoxyParamCaption}\item[{lua\+\_\+\+State $\ast$}]{L}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Get keywords as a Lua array, including pending metadata edits. 
+
+\index{lua.cc@{lua.cc}!lua\_image\_get\_marks@{lua\_image\_get\_marks}}
+\index{lua\_image\_get\_marks@{lua\_image\_get\_marks}!lua.cc@{lua.cc}}
+\doxysubsubsection{lua\_image\_get\_marks()}
+{\footnotesize\ttfamily \label{src_2lua_8cc_aa9c605d65074a310c050f036c8c8d4c8} 
+int lua\+\_\+image\+\_\+get\+\_\+marks (\begin{DoxyParamCaption}\item[{lua\+\_\+\+State $\ast$}]{L}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Get marks of selected image. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em L} & \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+unsigned integer Bit map of marks set
+\end{DoxyReturn}
+Bit 0 == Mark 1 etc. \index{lua.cc@{lua.cc}!lua\_image\_get\_name@{lua\_image\_get\_name}}
+\index{lua\_image\_get\_name@{lua\_image\_get\_name}!lua.cc@{lua.cc}}
+\doxysubsubsection{lua\_image\_get\_name()}
+{\footnotesize\ttfamily \label{src_2lua_8cc_a1890e1bdf4c29bd0ab64afc24188f1dd} 
+int lua\+\_\+image\+\_\+get\+\_\+name (\begin{DoxyParamCaption}\item[{lua\+\_\+\+State $\ast$}]{L}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Get full filename of selected image. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em L} & \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+char The full filename including extension 
+\end{DoxyReturn}
+\index{lua.cc@{lua.cc}!lua\_image\_get\_orientation@{lua\_image\_get\_orientation}}
+\index{lua\_image\_get\_orientation@{lua\_image\_get\_orientation}!lua.cc@{lua.cc}}
+\doxysubsubsection{lua\_image\_get\_orientation()}
+{\footnotesize\ttfamily \label{src_2lua_8cc_ad8a14b42858b03748d6f0193872facb4} 
+int lua\+\_\+image\+\_\+get\+\_\+orientation (\begin{DoxyParamCaption}\item[{lua\+\_\+\+State $\ast$}]{L}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Get effective EXIF orientation (1 to 8), including user rotation. 
+
+\index{lua.cc@{lua.cc}!lua\_image\_get\_path@{lua\_image\_get\_path}}
+\index{lua\_image\_get\_path@{lua\_image\_get\_path}!lua.cc@{lua.cc}}
+\doxysubsubsection{lua\_image\_get\_path()}
+{\footnotesize\ttfamily \label{src_2lua_8cc_a65ddfd7d38490cdb6d21d1d09408c253} 
+int lua\+\_\+image\+\_\+get\+\_\+path (\begin{DoxyParamCaption}\item[{lua\+\_\+\+State $\ast$}]{L}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Get full path of selected image. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em L} & \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+char The full path of the file, including filename and extension 
+\end{DoxyReturn}
+\index{lua.cc@{lua.cc}!lua\_image\_get\_rating@{lua\_image\_get\_rating}}
+\index{lua\_image\_get\_rating@{lua\_image\_get\_rating}!lua.cc@{lua.cc}}
+\doxysubsubsection{lua\_image\_get\_rating()}
+{\footnotesize\ttfamily \label{src_2lua_8cc_a61e8312be7456558142c82965fa9a755} 
+int lua\+\_\+image\+\_\+get\+\_\+rating (\begin{DoxyParamCaption}\item[{lua\+\_\+\+State $\ast$}]{L}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Get the rating (-\/1 to 5), defaulting to 0 for an unrated image. 
+
+\index{lua.cc@{lua.cc}!lua\_image\_get\_size@{lua\_image\_get\_size}}
+\index{lua\_image\_get\_size@{lua\_image\_get\_size}!lua.cc@{lua.cc}}
+\doxysubsubsection{lua\_image\_get\_size()}
+{\footnotesize\ttfamily \label{src_2lua_8cc_a2299bcb5935a4c8f02c0e1c20e4e2ed9} 
+int lua\+\_\+image\+\_\+get\+\_\+size (\begin{DoxyParamCaption}\item[{lua\+\_\+\+State $\ast$}]{L}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Get file size of selected image. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em L} & \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+integer The file size in bytes 
+\end{DoxyReturn}
+\index{lua.cc@{lua.cc}!lua\_image\_get\_text@{lua\_image\_get\_text}}
+\index{lua\_image\_get\_text@{lua\_image\_get\_text}!lua.cc@{lua.cc}}
+\doxysubsubsection{lua\_image\_get\_text()}
+{\footnotesize\ttfamily \label{src_2lua_8cc_ada7d66db8eed9b2fcf672500b5d39203} 
+int lua\+\_\+image\+\_\+get\+\_\+text (\begin{DoxyParamCaption}\item[{lua\+\_\+\+State $\ast$}]{L}{, }\item[{const char $\ast$}]{key}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Get the first plain-\/text metadata value, or nil if absent. 
+
+
+
+Referenced by \textbf{ lua\+\_\+image\+\_\+get\+\_\+comment()}, and \textbf{ lua\+\_\+image\+\_\+get\+\_\+title()}.
+
+\index{lua.cc@{lua.cc}!lua\_image\_get\_title@{lua\_image\_get\_title}}
+\index{lua\_image\_get\_title@{lua\_image\_get\_title}!lua.cc@{lua.cc}}
+\doxysubsubsection{lua\_image\_get\_title()}
+{\footnotesize\ttfamily \label{src_2lua_8cc_a9801ef5c0de4b8e5438d321a03866a9d} 
+int lua\+\_\+image\+\_\+get\+\_\+title (\begin{DoxyParamCaption}\item[{lua\+\_\+\+State $\ast$}]{L}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Get the image title, including pending metadata edits. 
+
+
+
+References \textbf{ lua\+\_\+image\+\_\+get\+\_\+text()}.
+
+\index{lua.cc@{lua.cc}!lua\_image\_set\_keywords@{lua\_image\_set\_keywords}}
+\index{lua\_image\_set\_keywords@{lua\_image\_set\_keywords}!lua.cc@{lua.cc}}
+\doxysubsubsection{lua\_image\_set\_keywords()}
+{\footnotesize\ttfamily \label{src_2lua_8cc_ae63de2ae1316477be12d597f53f23e20} 
+int lua\+\_\+image\+\_\+set\+\_\+keywords (\begin{DoxyParamCaption}\item[{lua\+\_\+\+State $\ast$}]{state}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Replace keywords through Geeqie\textquotesingle{}s normal metadata write queue. 
+
+
+
+References \textbf{ lua\+\_\+check\+\_\+write\+\_\+access()}.
+
+\index{lua.cc@{lua.cc}!lua\_image\_set\_mark@{lua\_image\_set\_mark}}
+\index{lua\_image\_set\_mark@{lua\_image\_set\_mark}!lua.cc@{lua.cc}}
+\doxysubsubsection{lua\_image\_set\_mark()}
+{\footnotesize\ttfamily \label{src_2lua_8cc_aa6bb91a1f7dc2dc206f9694df5c603c6} 
+int lua\+\_\+image\+\_\+set\+\_\+mark (\begin{DoxyParamCaption}\item[{lua\+\_\+\+State $\ast$}]{state}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Set one mark using one-\/based mark numbers (1 to 10). 
+
+
+
+References \textbf{ lua\+\_\+check\+\_\+integer\+\_\+range()}, and \textbf{ lua\+\_\+check\+\_\+write\+\_\+access()}.
+
+\index{lua.cc@{lua.cc}!lua\_image\_set\_rating@{lua\_image\_set\_rating}}
+\index{lua\_image\_set\_rating@{lua\_image\_set\_rating}!lua.cc@{lua.cc}}
+\doxysubsubsection{lua\_image\_set\_rating()}
+{\footnotesize\ttfamily \label{src_2lua_8cc_a76e1964c8641e28038adbfd8bbc7a589} 
+int lua\+\_\+image\+\_\+set\+\_\+rating (\begin{DoxyParamCaption}\item[{lua\+\_\+\+State $\ast$}]{state}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Queue a rating (-\/1 rejected, 0 unrated, 1 to 5 stars). 
+
+
+
+References \textbf{ lua\+\_\+check\+\_\+integer\+\_\+range()}, and \textbf{ lua\+\_\+check\+\_\+write\+\_\+access()}.
+
+\index{lua.cc@{lua.cc}!lua\_push\_image@{lua\_push\_image}}
+\index{lua\_push\_image@{lua\_push\_image}!lua.cc@{lua.cc}}
+\doxysubsubsection{lua\_push\_image()}
+{\footnotesize\ttfamily \label{src_2lua_8cc_a6311b7d4c08d6d7d74d4d0cc7d67982c} 
+void lua\+\_\+push\+\_\+image (\begin{DoxyParamCaption}\item[{lua\+\_\+\+State $\ast$}]{state}{, }\item[{File\+Data $\ast$}]{fd}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Push an image object holding its own reference to the file. 
+
+Referenced by \textbf{ lua\+\_\+execute()}.
+
+\index{lua.cc@{lua.cc}!lua\_run\_action@{lua\_run\_action}}
+\index{lua\_run\_action@{lua\_run\_action}!lua.cc@{lua.cc}}
+\doxysubsubsection{lua\_run\_action()}
+{\footnotesize\ttfamily \label{src_2lua_8cc_a5ce709c5732e450402c81159f266bdd5} 
+gchar $\ast$ lua\+\_\+run\+\_\+action (\begin{DoxyParamCaption}\item[{File\+Data $\ast$}]{fd}{, }\item[{const gchar $\ast$}]{file}{, }\item[{GList $\ast$}]{selection}{, }\item[{Collection\+Data $\ast$}]{collection}{, }\item[{GError $\ast$$\ast$}]{error}{}\end{DoxyParamCaption})}
+
+
+
+References \textbf{ lua\+\_\+execute()}.
+
+
+
+Referenced by \textbf{ anonymous\+\_\+namespace\{lua.\+cc\}\+::\+TEST\+\_\+\+F()}, \textbf{ anonymous\+\_\+namespace\{lua.\+cc\}\+::\+TEST\+\_\+\+F()}, \textbf{ anonymous\+\_\+namespace\{lua.\+cc\}\+::\+TEST\+\_\+\+F()}, \textbf{ anonymous\+\_\+namespace\{lua.\+cc\}\+::\+TEST\+\_\+\+F()}, \textbf{ anonymous\+\_\+namespace\{lua.\+cc\}\+::\+TEST\+\_\+\+F()}, \textbf{ anonymous\+\_\+namespace\{lua.\+cc\}\+::\+TEST\+\_\+\+F()}, and \textbf{ anonymous\+\_\+namespace\{lua.\+cc\}\+::\+TEST\+\_\+\+F()}.
+
+
+
+\label{doc-var-members}
+\doxysubsection{Variable Documentation}
+\index{lua.cc@{lua.cc}!exif\_methods@{exif\_methods}}
+\index{exif\_methods@{exif\_methods}!lua.cc@{lua.cc}}
+\doxysubsubsection{exif\_methods}
+{\footnotesize\ttfamily \label{src_2lua_8cc_ae65388773267617954dbff00feb3c479} 
+const lua\+L\+\_\+\+Reg exif\+\_\+methods[$\,$]\hspace{0.3cm}{\ttfamily [static]}}
+
+{\bfseries Initial value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{=\ \{}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{\textcolor{stringliteral}{"{}get\_datum"{}},\ lua\_exif\_get\_datum\},}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{\textcolor{keyword}{nullptr},\ \textcolor{keyword}{nullptr}\}}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+
+
+{\bfseries{exif\+:}} table and methods ~\newline
+Call by e.\+g. ~\newline
+\doxyref{$<$exif-\/structure$>$\+:get\+\_\+datum() }{p.}{src_2lua_8cc_ac9ce283551bf63c8147cb780bff5d209} ~\newline
+where $<$exif-\/structure$>$ is the output of \doxyref{Image\+:get\+\_\+exif() }{p.}{src_2lua_8cc_a085dc763b1a2fc6e8eeb4e0bb315268e} 
+
+exif\+\_\+structure = Image\+:get\+\_\+exif(); ~\newline
+Date\+Time\+Digitized = exif\+\_\+structure\+:get\+\_\+datum("{}\+Exif.\+Photo.\+Date\+Time\+Digitized"{}); \index{lua.cc@{lua.cc}!image\_methods@{image\_methods}}
+\index{image\_methods@{image\_methods}!lua.cc@{lua.cc}}
+\doxysubsubsection{image\_methods}
+{\footnotesize\ttfamily \label{src_2lua_8cc_ac8629eaf0c7d181e68644c972af0c5c4} 
+const lua\+L\+\_\+\+Reg image\+\_\+methods[$\,$]\hspace{0.3cm}{\ttfamily [static]}}
+
+{\bfseries Initial value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{=\ \{}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{\textcolor{stringliteral}{"{}get\_path"{}},\ lua\_image\_get\_path\},}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{\textcolor{stringliteral}{"{}get\_name"{}},\ lua\_image\_get\_name\},}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{\textcolor{stringliteral}{"{}get\_extension"{}},\ lua\_image\_get\_extension\},}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{\textcolor{stringliteral}{"{}get\_date"{}},\ lua\_image\_get\_date\},}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{\textcolor{stringliteral}{"{}get\_size"{}},\ lua\_image\_get\_size\},}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{\textcolor{stringliteral}{"{}get\_exif"{}},\ lua\_image\_get\_exif\},}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{\textcolor{stringliteral}{"{}get\_marks"{}},\ lua\_image\_get\_marks\},}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{\textcolor{stringliteral}{"{}get\_keywords"{}},\ lua\_image\_get\_keywords\},}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{\textcolor{stringliteral}{"{}get\_rating"{}},\ lua\_image\_get\_rating\},}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{\textcolor{stringliteral}{"{}get\_title"{}},\ lua\_image\_get\_title\},}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{\textcolor{stringliteral}{"{}get\_comment"{}},\ lua\_image\_get\_comment\},}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{\textcolor{stringliteral}{"{}get\_dimensions"{}},\ lua\_image\_get\_dimensions\},}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{\textcolor{stringliteral}{"{}get\_orientation"{}},\ lua\_image\_get\_orientation\},}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{\textcolor{stringliteral}{"{}get\_format"{}},\ lua\_image\_get\_format\},}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{\textcolor{stringliteral}{"{}set\_keywords"{}},\ lua\_image\_set\_keywords\},}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{\textcolor{stringliteral}{"{}set\_rating"{}},\ lua\_image\_set\_rating\},}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{\textcolor{stringliteral}{"{}set\_mark"{}},\ lua\_image\_set\_mark\},}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{\textcolor{keyword}{nullptr},\ \textcolor{keyword}{nullptr}\}}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+
+
+{\bfseries{Image\+:}} metatable and methods ~\newline
+Call by e.\+g. ~\newline
+path\+\_\+name = \doxyref{Image\+:getpath() }{p.}{src_2lua_8cc_a65ddfd7d38490cdb6d21d1d09408c253} ~\newline
+where the keyword {\bfseries{Image}} represents the currently selected image 
+
+\index{lua.cc@{lua.cc}!lua\_action\_writes\_enabled@{lua\_action\_writes\_enabled}}
+\index{lua\_action\_writes\_enabled@{lua\_action\_writes\_enabled}!lua.cc@{lua.cc}}
+\doxysubsubsection{lua\_action\_writes\_enabled}
+{\footnotesize\ttfamily \label{src_2lua_8cc_a3db2fe816f15cc4903c2977e9e108ab5} 
+bool lua\+\_\+action\+\_\+writes\+\_\+enabled = false\hspace{0.3cm}{\ttfamily [static]}}
+
+The LUA object needed for all operations (NOTE\+: That is a upper-\/case variable to match the documentation!) 
+
+Referenced by \textbf{ lua\+\_\+check\+\_\+write\+\_\+access()}, and \textbf{ lua\+\_\+execute()}.
+
+\index{lua.cc@{lua.cc}!lua\_call\_depth@{lua\_call\_depth}}
+\index{lua\_call\_depth@{lua\_call\_depth}!lua.cc@{lua.cc}}
+\doxysubsubsection{lua\_call\_depth}
+{\footnotesize\ttfamily \label{src_2lua_8cc_a66a017e1300b286f264b8b860c9045ad} 
+unsigned lua\+\_\+call\+\_\+depth = 0\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Referenced by \textbf{ lua\+\_\+execute()}.
+

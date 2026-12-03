@@ -1,3 +1,3 @@
 warning: source '/home/cclark/data/geeqie/geeqie/docs/images' is not a readable file or directory... skipping.
 error: Style sheet './doc/image-style.css' specified by HTML_EXTRA_STYLESHEET does not exist!
-/home/cclark/data/geeqie/geeqie/src/lua.cc:89: warning: explicit link request to 'ExifData' could not be resolved
+/home/cclark/data/geeqie/geeqie/src/lua.cc:99: warning: explicit link request to 'ExifData' could not be resolved

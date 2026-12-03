@@ -1,24 +1,30 @@
 var indexSectionsWithContent =
 {
-  0: "eil",
+  0: "adefilpst",
   1: "l",
-  2: "l",
-  3: "ei"
+  2: "a",
+  3: "l",
+  4: "lst",
+  5: "defilp"
 };
 
 var indexSectionNames =
 {
   0: "all",
-  1: "files",
-  2: "functions",
-  3: "variables"
+  1: "classes",
+  2: "namespaces",
+  3: "files",
+  4: "functions",
+  5: "variables"
 };
 
 var indexSectionLabels =
 {
   0: "All",
-  1: "Files",
-  2: "Functions",
-  3: "Variables"
+  1: "Classes",
+  2: "Namespaces",
+  3: "Files",
+  4: "Functions",
+  5: "Variables"
 };
 

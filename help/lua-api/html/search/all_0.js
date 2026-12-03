@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['exif_5fmethods_0',['exif_methods',['../lua_8cc.html#ae65388773267617954dbff00feb3c479',1,'lua.cc']]]
+  ['anonymous_5fnamespace_7blua_2ecc_7d_0',['anonymous_namespace{lua.cc}',['../namespaceanonymous__namespace_02lua_8cc_03.html',1,'']]]
 ];

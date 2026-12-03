@@ -21,7 +21,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <div class="region">
 <div class="contents pagewide">
 <p class="para">
-    Lua scripts allow the functionality of Geeqie to be extended. Lua scripts may only be used in conjunction with the
+    Lua scripts allow the functionality of Geeqie to be extended. Lua scripts can be run as user-invoked actions or used in conjunction with the
     <span class="em emphasis"><a class="link" href="GuideOptionsOSD.html#OverlayScreenDisplay" title="Overlay Screen Display">Overlay Screen Display</a></span>
     ,
     <span class="em emphasis"><a class="link" href="GuideSidebarsInfo.html" title="Info Sidebar">List panes</a></span>
@@ -36,6 +36,8 @@ document.addEventListener('DOMContentLoaded', function() {
 <li class="links"><a class="xref" href="GuideReferenceLua.html#HowToUseLua" title="How to use Lua">How to use Lua</a></li>
 <li class="links"><a class="xref" href="GuideReferenceLua.html#GeeqieBuiltIn%20Functions" title="Geeqie Lua built-in functions">Geeqie Lua built-in functions</a></li>
 <li class="links"><a class="xref" href="GuideReferenceLua.html#Examples" title="Examples">Examples</a></li>
+<li class="links"><a class="xref" href="GuideReferenceLua.html#LuaScriptActions" title="Lua Script Actions">Lua Script Actions</a></li>
+<li class="links"><a class="xref" href="GuideReferenceLua.html#LuaScriptEdits" title="Editing from Lua Actions">Editing from Lua Actions</a></li>
 <li class="links"><a class="xref" href="GuideReferenceLua.html#Warning" title="Warning">Warning</a></li>
 </ul></div>
 </div>
@@ -59,6 +61,7 @@ document.addEventListener('DOMContentLoaded', function() {
       section of Window Options.
     </p>
 <p class="para">The full extent of the Lua language is available.</p>
+<p class="para">Scripts used for display should return a string or number. Returning nil or no value produces empty text. Other return types and script errors produce an error message. Image and EXIF objects retained by a script remain valid across subsequent calls.</p>
 </div></div>
 </div></section><section id="GeeqieBuiltIn Functions" class="section"><div class="inner">
 <div class="hgroup pagewide"><h2 class="title">Geeqie Lua built-in functions</h2></div>
@@ -99,16 +102,51 @@ document.addEventListener('DOMContentLoaded', function() {
 <td>An integer representing the marks set for the file</td>
 </tr>
 <tr class="shade">
+<td class="td-colsep">Image:get_keywords()</td>
+<td>An array of keyword strings, or an empty array if none are set</td>
+</tr>
+<tr>
+<td class="td-colsep">Image:get_rating()</td>
+<td>The rating from -1 (rejected) to 5; 0 means unrated. Invalid values return nil</td>
+</tr>
+<tr class="shade">
+<td class="td-colsep">Image:get_title()</td>
+<td>The title as text, or nil if absent</td>
+</tr>
+<tr>
+<td class="td-colsep">Image:get_comment()</td>
+<td>The description/comment as text, or nil if absent</td>
+</tr>
+<tr class="shade">
+<td class="td-colsep">Image:get_dimensions()</td>
+<td>Two numbers: pixel width and height before orientation is applied, or nil if unavailable</td>
+</tr>
+<tr>
+<td class="td-colsep">Image:get_orientation()</td>
+<td>The orientation code from 1 to 8, including temporary user rotation. Missing metadata defaults to 1; invalid metadata returns nil. This does not depend on whether automatic rotation is enabled</td>
+</tr>
+<tr class="shade">
+<td class="td-colsep">Image:get_format()</td>
+<td>The detected image format name, such as png or jpeg, or nil if unavailable</td>
+</tr>
+<tr>
 <td class="td-colsep">Image:get_exif()</td>
 <td>A data structure containing the entire exif data</td>
 </tr>
-<tr>
+<tr class="shade">
 <td class="td-colsep">&lt;exif_str&gt;:get_datum("&lt;exif_tag&gt;")</td>
 <td>A single exif tag extracted from a structure output by the above command</td>
 </tr>
 </tbody></table></div>
     </p>
 <p class="para">The keyword "Image" refers to the file currently being displayed by Geeqie.</p>
+<p class="para">The metadata accessors include pending edits in Geeqie and do not write changes. Title and comment return the first plain-text value. Dimension and format queries may read the image file synchronously if the information is not already available, so avoid repeated calls in display scripts.</p>
+<div class="code"><pre class="contents"><code>local width, height = Image:get_dimensions()
+local rating = Image:get_rating()
+return (Image:get_title() or Image:get_name()) .. " | " ..
+       table.concat(Image:get_keywords(), ", ") .. " | " ..
+       (width and (width .. "x" .. height) or "unknown size")
+    </code></pre></div>
 </div></div>
 </div></section><section id="Examples" class="section"><div class="inner">
 <div class="hgroup pagewide"><h2 class="title">Examples</h2></div>
@@ -132,6 +170,63 @@ document.addEventListener('DOMContentLoaded', function() {
         return (os.date(DateTimeDigitized))
       </code></pre></div>
     </p>
+</div></div>
+</div></section><section id="LuaScriptActions" class="section"><div class="inner">
+<div class="hgroup pagewide"><h2 class="title">Lua Script Actions</h2></div>
+<div class="region"><div class="contents pagewide">
+<p class="para">To add an action, save a Lua script in the <span class="file filename">lua/actions/</span> subfolder of your Geeqie configuration directory, normally <span class="file filename">~/.config/geeqie/lua/actions/</span>. Restart Geeqie to discover new scripts. The script appears under Plugins → Lua Scripts and in Search and Run. Its filename, without the .lua suffix, is its displayed name. Changing an existing script takes effect on its next invocation.</p>
+<p class="para">Assign a shortcut under Preferences → Keyboard by finding the script's displayed name. Shortcut identity is based on the complete script filename, so renaming it creates a different action. Actions are available in main image windows, including their floated tools and fullscreen views; they are not added to separate collection, search, duplicates, or image windows.</p>
+<p class="para">The script receives these globals:</p>
+<div class="list itemizedlist"><div class="inner"><div class="region"><div class="contents"><ul class="list itemizedlist">
+<li class="list itemizedlist"><p class="para"><span class="code">Image</span>: the current image object. If there is no image, calling its methods raises a script error.</p></li>
+<li class="list itemizedlist"><p class="para"><span class="code">Selection</span>: an array of image objects for the selected files, in Geeqie's selection-list order.</p></li>
+<li class="list itemizedlist"><p class="para"><span class="code">Collection</span>: an array of all image objects in the collection shown by the file pane, or otherwise the current image's collection, in collection order. It is empty when there is no collection.</p></li>
+</ul></div></div></div></div>
+<p class="para">The arrays are snapshots taken when the action starts. Their objects support the same methods as Image and can be retained by the script. Display scripts receive empty Selection and Collection arrays. An action can return a string or number for a result dialog, or return nil or no value to complete silently. Errors are shown in a dialog.</p>
+<p class="para">For example, save the following as <span class="file filename">Check titles.lua</span>:</p>
+<div class="code"><pre class="contents"><code>local missing = {}
+for _, image in ipairs(Selection) do
+    local title = image:get_title()
+    if not title or title == "" then
+        missing[#missing + 1] = image:get_name()
+    end
+end
+if #missing == 0 then return "All selected files have titles." end
+return "Missing titles:\n" .. table.concat(missing, "\n")
+    </code></pre></div>
+<p class="para">Action scripts run synchronously in Geeqie's main thread. Long-running scripts can make the interface unresponsive; use external plugins for substantial processing. Only install scripts you trust: Lua's standard libraries permit filesystem access and running external commands. Placing a script in this directory does not execute it automatically.</p>
+</div></div>
+</div></section><section id="LuaScriptEdits" class="section"><div class="inner">
+<div class="hgroup pagewide"><h2 class="title">Editing from Lua Actions</h2></div>
+<div class="region"><div class="contents pagewide">
+<p class="para">The following methods are available only while an explicitly invoked Lua script action is running. Sidebar, overlay, and command-line display scripts cannot call them, even on image objects or setter functions retained from an earlier action. Display scripts evaluated during a metadata update also remain read-only.</p>
+<div class="table"><table style="border: solid 1px;"><tbody>
+<tr>
+<td class="td-colsep">Method</td>
+<td>Effect</td>
+</tr>
+<tr class="shade">
+<td class="td-colsep">image:set_keywords({"Nature", "Birds"})</td>
+<td>Replace the keyword list. Pass an empty array to clear it. Values must be nonempty UTF-8 strings without embedded NUL bytes in a dense, one-based array.</td>
+</tr>
+<tr>
+<td class="td-colsep">image:set_rating(value)</td>
+<td>Set an integer rating: -1 for rejected, 0 for unrated, or 1 to 5 stars.</td>
+</tr>
+<tr class="shade">
+<td class="td-colsep">image:set_mark(number, enabled)</td>
+<td>Set or clear one mark. The number is an integer from 1 to 10; mark 10 is the mark shown with the digit 0 in the interface. The enabled argument must be a boolean.</td>
+</tr>
+</tbody></table></div>
+<p class="para">Successful calls return true. Keyword and rating changes enter Geeqie's normal metadata write queue and follow the configured saving and grouped-file synchronization settings. A true return value means the change was queued, not that it has been saved to disk. Marks use Geeqie's normal mark mechanism, including any keyword associations. Changes notify the interface through the usual update paths.</p>
+<p class="para">Invalid arguments raise a script error before that method changes the image. Earlier changes are not rolled back if a later call fails. Retaining an image object or setter does not grant permission to edit from a subsequent display script. These restrictions apply to Geeqie's editing methods; Lua scripts still have access to the standard libraries.</p>
+<p class="para">For example, save this as <span class="file filename">Rate selection.lua</span> in the action directory:</p>
+<div class="code"><pre class="contents"><code>for _, image in ipairs(Selection) do
+    image:set_rating(3)
+    image:set_mark(1, true)
+end
+return "Updated " .. #Selection .. " selected files."
+    </code></pre></div>
 </div></div>
 </div></section><section id="Warning" class="section"><div class="inner">
 <div class="hgroup pagewide"><h2 class="title">Warning</h2></div>
